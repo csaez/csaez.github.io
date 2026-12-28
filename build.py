@@ -1,34 +1,53 @@
 #!/usr/bin/env python3
-"""Build the resume site: content/*.md + templates/ + static/ -> dist/."""
+"""Build cesarsaez.com: content/ + templates/ + static/ -> dist/.
 
+Pages:
+  /              home (templates/home.html)
+  /resume/       printable resume, the source for the PDF (templates/resume.html)
+  /notes/        notes index, plus /notes/<slug>/ and /notes/feed.xml
+  /llms.txt      plain Markdown resume and notes list for LLM crawlers
+  /sitemap.xml
+
+Run with --drafts to include notes whose status is "draft".
+"""
+
+import re
 import shutil
 import sys
 import tomllib
-from pathlib import Path
 from collections.abc import Callable
+from datetime import date
+from pathlib import Path
 from typing import NamedTuple
+from xml.sax.saxutils import escape
 
 import markdown
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 ROOT = Path(__file__).parent
+CONTENT = ROOT / "content"
 OUT = ROOT / "dist"
 
-# Sections that are rendered as a flat list of entries (## heading each).
-ENTRY_SECTIONS = {
-    "experience": "Experience",
-    "education": "Education",
-    "recommendations": "Recommendations",
-}
+# Resume sections rendered as a flat list of entries (## heading each).
+ENTRY_SECTIONS = {"experience": "Experience", "education": "Education"}
 LIST_SECTIONS = {"impact": "Selected Impact", "skills": "Skills"}
-# Sections hidden when printing.
-NO_PRINT = {"recommendations"}
 
 
 class Entry(NamedTuple):
     title: str
     details: list[str]
     body: str
+
+
+class Note(NamedTuple):
+    slug: str
+    title: str
+    date: date
+    summary: str
+    tags: list[str]
+    draft: bool
+    html: str
+    words: int
 
 
 def md(text: str) -> str:
@@ -44,7 +63,20 @@ def unwrap(html: str) -> str:
 
 
 def read(name: str) -> str:
-    return (ROOT / "content" / f"{name}.md").read_text(encoding="utf-8")
+    return (CONTENT / "resume" / f"{name}.md").read_text(encoding="utf-8")
+
+
+def strip_comments(text: str) -> str:
+    """Drop HTML comments, used for drafting notes to the author."""
+    return re.sub(r"<!--.*?-->", "", text, flags=re.S)
+
+
+def read_site(name: str) -> str:
+    """Site copy, minus HTML comments."""
+    return strip_comments((CONTENT / "site" / f"{name}.md").read_text(encoding="utf-8"))
+
+
+# Resume content ------------------------------------------------------------
 
 
 def parse_entries(text: str, render: Callable[[str], str] = md) -> list[Entry]:
@@ -105,7 +137,6 @@ def build_sections(names: list[str]) -> list[dict]:
                     "kind": "list",
                     "title": LIST_SECTIONS[name],
                     "items": list_items(text),
-                    "no_print": name in NO_PRINT,
                 }
             )
         elif name in ENTRY_SECTIONS:
@@ -117,7 +148,6 @@ def build_sections(names: list[str]) -> list[dict]:
                     "title": ENTRY_SECTIONS[name],
                     "entries": entries,
                     "groups": group_by_title(entries),
-                    "no_print": name in NO_PRINT,
                 }
             )
         else:
@@ -125,8 +155,130 @@ def build_sections(names: list[str]) -> list[dict]:
     return sections
 
 
-def build_llms(site: dict, names: list[str]) -> str:
-    """Plain Markdown version of the page for LLM crawlers (llms.txt)."""
+def short_dates(dates: str) -> str:
+    """``Jul 2025 - Present`` -> ``2025 - now``: the timeline shows years only."""
+    years = re.sub(r"[A-Z][a-z]{2} (\d{4})", r"\1", dates)
+    return years.replace("Present", "now")
+
+
+def role_lead(body_html: str) -> str:
+    """The bold lead of a role's first bullet, as a sentence."""
+    lead = re.search(r"<li><strong>(.*?)</strong>", body_html, re.S)
+    text = lead.group(1).strip().rstrip(";:,") if lead else ""
+    return text if not text or text.endswith(".") else text + "."
+
+
+def build_timeline() -> list[tuple[str, list[dict]]]:
+    """Roles grouped by company, each with a one-line summary.
+
+    Summaries come from content/site/timeline.md: ``##`` job title, an
+    optional ``###`` company when the title alone is ambiguous, then one line.
+    A role without one falls back to its first bullet's lead, so a new job
+    shows up without touching site copy.
+    """
+    roles = parse_entries(read("experience"))
+    summaries = {
+        (e.title, e.details[0] if e.details else None): unwrap(e.body)
+        for e in parse_entries(read_site("timeline"))
+    }
+    known = {(e.details[0], org) for e in roles for org in (e.title, None)}
+    for key in summaries.keys() - known:
+        sys.exit(f"content/site/timeline.md: no role matches {key}")
+    groups = []
+    for org, entries in group_by_title(roles):
+        rows = []
+        for e in entries:
+            title, dates = e.details[0], e.details[1] if len(e.details) > 1 else ""
+            summary = summaries.get((title, org)) or summaries.get((title, None))
+            rows.append(
+                {
+                    "title": re.sub(r"\s*\(.*?\)", "", title),
+                    "dates": short_dates(dates),
+                    "current": dates.endswith("Present"),
+                    "summary": summary or role_lead(e.body),
+                }
+            )
+        groups.append((org, rows))
+    return groups
+
+
+# Notes ---------------------------------------------------------------------
+
+
+def first_sentences(body: str, limit: int = 180) -> str:
+    """Plain-text opening of a note, for notes written without a summary."""
+    para = next((p for p in body.strip().split("\n\n") if p.strip()), "")
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", para)
+    text = " ".join(re.sub(r"[*_`>#]", "", text).split())
+    if len(text) <= limit:
+        return text
+    return text[:limit].rsplit(" ", 1)[0].rstrip(",;:.") + "..."
+
+
+def parse_note(path: Path) -> Note:
+    """Read a note: TOML front matter between ``+++`` lines, then Markdown."""
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"\+\+\+\n(.*?)\n\+\+\+\n(.*)", text, re.S)
+    if not m:
+        sys.exit(f"{path}: missing +++ front matter")
+    meta = tomllib.loads(m.group(1))
+    for key in ("title", "date"):
+        if key not in meta:
+            sys.exit(f"{path}: front matter needs {key!r}")
+    status = meta.get("status", "published")
+    if status not in ("published", "draft"):
+        sys.exit(f"{path}: status must be 'published' or 'draft'")
+    body = strip_comments(m.group(2))
+    return Note(
+        slug=path.stem,
+        title=meta["title"],
+        date=meta["date"],
+        summary=meta.get("summary") or first_sentences(body),
+        tags=meta.get("tags", []),
+        draft=status == "draft",
+        html=md(body),
+        words=len(body.split()),
+    )
+
+
+def load_notes(drafts: bool) -> list[Note]:
+    notes = [parse_note(p) for p in sorted((CONTENT / "notes").glob("*.md"))]
+    notes = [n for n in notes if drafts or not n.draft]
+    return sorted(notes, key=lambda n: n.date, reverse=True)
+
+
+def build_feed(site: dict, notes: list[Note]) -> str:
+    base = site["url"]
+    updated = notes[0].date.isoformat() if notes else date.today().isoformat()
+    entries = "".join(
+        f"""
+  <entry>
+    <title>{escape(n.title)}</title>
+    <link href="{base}/notes/{n.slug}/"/>
+    <id>{base}/notes/{n.slug}/</id>
+    <updated>{n.date.isoformat()}T00:00:00Z</updated>
+    <summary>{escape(n.summary)}</summary>
+    <content type="html">{escape(n.html)}</content>
+  </entry>"""
+        for n in notes
+    )
+    return f"""<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{escape(site["name"])} - Notes</title>
+  <link href="{base}/notes/"/>
+  <link rel="self" href="{base}/notes/feed.xml"/>
+  <id>{base}/notes/</id>
+  <updated>{updated}T00:00:00Z</updated>
+  <author><name>{escape(site["name"])}</name></author>{entries}
+</feed>
+"""
+
+
+# Other outputs -------------------------------------------------------------
+
+
+def build_llms(site: dict, names: list[str], notes: list[Note]) -> str:
+    """Plain Markdown version of the resume for LLM crawlers (llms.txt)."""
     out = [f"# {site['name']}", "", f"> {site['headline']}", ""]
     out += [read("intro").strip(), ""]
     contact = [c for c in site["contact"] if isinstance(c, str)]
@@ -134,7 +286,7 @@ def build_llms(site: dict, names: list[str]) -> str:
     out += [
         f"- {k['label']}: {k['url']}" for k in site["links"] if not k.get("print_only")
     ]
-    out += [""]
+    out += [f"- Resume: {site['url']}/resume/", ""]
     for name in names:
         text = read(name)
         if name in LIST_SECTIONS:
@@ -146,10 +298,31 @@ def build_llms(site: dict, names: list[str]) -> str:
                 if e.details:
                     out += ["", "**" + " | ".join(e.details) + "**"]
                 out += ["", e.body, ""]
+    if notes:
+        out += ["## Notes", ""]
+        out += [
+            f"- [{n.title}]({site['url']}/notes/{n.slug}/) ({n.date.isoformat()}): {n.summary}"
+            for n in notes
+        ]
     return "\n".join(out).rstrip() + "\n"
 
 
+def build_sitemap(site: dict, paths: list[str]) -> str:
+    urls = "".join(f"\n  <url><loc>{site['url']}{p}</loc></url>" for p in paths)
+    return f"""<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}
+</urlset>
+"""
+
+
+def write(path: str, text: str) -> None:
+    target = OUT / path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8")
+
+
 def main() -> None:
+    drafts = "--drafts" in sys.argv[1:]
     with (ROOT / "config.toml").open("rb") as f:
         site = tomllib.load(f)
 
@@ -158,18 +331,55 @@ def main() -> None:
         autoescape=select_autoescape(["html"]),
     )
     env.filters["unwrap"] = unwrap
-    html = env.get_template("index.html").render(
-        site=site,
-        intro=md(read("intro")),
-        sections=build_sections(site["sections"]),
-    )
+    env.filters["md"] = md
+
+    notes = load_notes(drafts)
+    resume_sections = site["resume"]["sections"]
 
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "static", OUT)
-    (OUT / "index.html").write_text(html, encoding="utf-8")
-    (OUT / "llms.txt").write_text(build_llms(site, site["sections"]), encoding="utf-8")
-    print(f"built {OUT}")
+
+    write(
+        "index.html",
+        env.get_template("home.html").render(
+            site=site,
+            page="home",
+            thesis=md(read_site("thesis")),
+            about=md(read_site("about")),
+            contact=md(read_site("contact")),
+            thesis_note=next(
+                (n for n in notes if n.slug == site["home"].get("thesis_note")), None
+            ),
+            timeline=build_timeline(),
+            recommendations=parse_entries(read("recommendations")),
+            notes=notes,
+        ),
+    )
+    write(
+        "resume/index.html",
+        env.get_template("resume.html").render(
+            site=site, intro=md(read("intro")), sections=build_sections(resume_sections)
+        ),
+    )
+    write(
+        "notes/index.html",
+        env.get_template("notes.html").render(site=site, page="notes", notes=notes),
+    )
+    write("notes/feed.xml", build_feed(site, notes))
+    note_tpl = env.get_template("note.html")
+    for i, n in enumerate(notes):
+        newer = notes[i - 1] if i > 0 else None
+        older = notes[i + 1] if i + 1 < len(notes) else None
+        write(
+            f"notes/{n.slug}/index.html",
+            note_tpl.render(site=site, page="notes", note=n, newer=newer, older=older),
+        )
+    paths = ["/", "/resume/", "/notes/"]
+    paths += [f"/notes/{n.slug}/" for n in notes if not n.draft]
+    write("llms.txt", build_llms(site, resume_sections, notes))
+    write("sitemap.xml", build_sitemap(site, paths))
+    print(f"built {OUT} ({len(notes)} notes{', drafts included' if drafts else ''})")
 
 
 if __name__ == "__main__":

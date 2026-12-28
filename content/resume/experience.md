@@ -32,6 +32,9 @@
   compiler caching (local builds ~20 min to ~2 min); zero-setup Python IDE and
   debugger support, closing a 15-year tooling gap; one-click profiling; and an
   engineering-insights platform over GitLab and Jira.
+- **Built the nightly test report now used by every product team:**
+  deduplicated failures across all maintained versions' pipelines in a daily
+  Slack summary, replacing manual log reading each morning.
 
 ## Foundry, London
 

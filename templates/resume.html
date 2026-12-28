@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.resume.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <meta name="author" content="{{ site.name }}">
+  <link rel="preload" href="../fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/source-sans-3-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../resume.css">
+  <link rel="canonical" href="{{ site.url }}/resume/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+  <div class="wrapper">
+    <nav class="toolbar no-print" aria-label="Resume">
+      <a href="../">&larr; cesarsaez.com</a>
+      <button type="button" class="print-button" onclick="window.print()">Print / save as PDF</button>
+    </nav>
+
+    <header class="page-header">
+      <div class="header-text">
+        <h1 class="header-name">{{ site.name }}</h1>
+        <p class="header-title">{{ site.headline }}</p>
+        <p class="header-contact">
+          {#- The separator sits inside the item's span so hiding an item hides its separator too. #}
+          {%- for item in site.contact %}<span{% if item.print_only %} class="print-only"{% endif %}>{% if not loop.first %}<span class="sep"> | </span>{% endif %}{{ item.text or item }}</span>{% endfor -%}
+          {%- for link in site.links if link.in_header %}<span><span class="sep"> | </span><a href="{{ link.url }}">{{ link.url | replace("https://", "") | replace("www.", "") }}</a></span>{% endfor -%}
+        </p>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <section class="summary">
+        {{ intro | safe }}
+      </section>
+
+      {% for s in sections %}
+      <section class="content-section section-{{ s.id }}">
+        <h2 class="section-title">{{ s.title }}</h2>
+        <div class="section-body">
+
+        {% if s.kind == "list" %}
+        <ul class="item-list">
+          {% for item in s["items"] %}<li>{{ item | safe }}</li>
+          {% endfor %}
+        </ul>
+
+        {% elif s.kind == "experience" %}
+        {% for company, roles in s.groups %}
+        <div class="company">
+          <h3 class="company-name">{{ company }}</h3>
+          {% for r in roles %}
+          <div class="role">
+            {%- if not loop.first %}
+            {#- ATS parsers read each position as company, title, dates; without
+                this a later role in a group has no employer near it. #}
+            <p class="company-name company-repeat print-only">{{ company }}</p>
+            {%- endif %}
+            <h4 class="role-line">
+              <span class="role-title">{{ r.details[0] }}</span>
+              {%- if r.details[1] %}<span class="sep"> | </span><span class="role-dates">{{ r.details[1] }}</span>{% endif %}
+            </h4>
+            <div class="role-body">{{ r.body | safe }}</div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endfor %}
+
+        {% elif s.kind == "education" %}
+        {% for e in s.entries %}
+        <div class="company">
+          <h3 class="company-name">{{ e.title }}</h3>
+          <h4 class="role-line">
+            <span class="role-title">{{ e.details[0] }}</span>
+            {%- if e.details[1] %}<span class="sep"> | </span><span class="role-dates">{{ e.details[1] }}</span>{% endif %}
+          </h4>
+          {% if e.body %}<p class="role-note">{{ e.body | unwrap | safe }}</p>{% endif %}
+        </div>
+        {% endfor %}
+
+        {% endif %}
+        </div>
+      </section>
+      {% endfor %}
+    </main>
+
+  </div>
+</body>
+</html>

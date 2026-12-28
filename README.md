@@ -1,15 +1,71 @@
 # csaez.github.io
 
-Source of [cesarsaez.com](https://www.cesarsaez.com), the personal resume site
-of Cesar Saez. A small Python script renders Markdown content through Jinja2
-templates into static HTML, hosted on GitHub Pages. There is no JavaScript
-framework and no CSS build step.
+Source of [cesarsaez.com](https://www.cesarsaez.com), the personal site of
+Cesar Saez. A small Python script renders Markdown content through Jinja2
+templates into static HTML, hosted on GitHub Pages. No framework, no CSS or
+JS build step, and only two dependencies (Jinja2, Markdown).
 
-The same content produces three outputs:
+## What the site is
 
-- a single-page site (`index.html`) with light and dark Tokyo Night themes
-- a print layout (two A4 pages, ATS-friendly) used to export the PDF resume
-- `llms.txt`, a plain Markdown copy of the resume for LLM crawlers
+A personal engineering publication, not a CV site. The central line is
+"Making room for better engineering."
+
+## Site and resume
+
+They have different jobs, and the test that separates them is how fast
+something goes stale.
+
+| | Resume (`/resume/`, PDF) | Site (everything else) |
+| --- | --- | --- |
+| Job | Get through screening: two pages, ATS-friendly, scannable | Show how Cesar thinks: what he notices, how he reasons and decides |
+| Readers | Recruiters, hiring managers screening | Peers, hiring managers past the screen, anyone arriving via a note |
+| Owns | Current facts: roles, numbers, skills, education | The thesis and the notes |
+| Changes | When the job changes | When he has worked something out |
+
+Nothing on the site should need editing on a job change except the about
+block (`content/site/about.md`). So the home page carries no numbers or
+achievements: the thesis, notes, an about block with a light timeline
+(titles and years from the resume, one-line summaries from site copy),
+recommendations and contact. Stories that used to be planned as case
+studies are notes: a dated note can cite facts as they stood then.
+
+The site has an argument, not just a slogan: creating is cheap, but
+shipping still runs through people who read, judge and decide. An
+organisation that has only moved its backlog into a review queue has
+gained nothing; to deliver, and to get anything from the new capability,
+it has to optimise for human attention. "Making room" means making room
+for attention. The thesis sits under the headline (`content/site/thesis.md`)
+and is argued in full in a note; further notes are its evidence. Frame it
+as organisational change. AI is the background cause, not the subject: the
+thesis doesn't name it, and the site never positions Cesar as an AI
+specialist.
+
+The visual direction is a technical journal: editorial typography and
+hairline rules, Tokyo Night Moon colours, no hero image. Understated over
+flashy; no stock imagery, gradients, decorative illustrations or animated
+backgrounds. A visual earns its place only if it says something on its own.
+
+## Sources of truth
+
+| Source | What it is | Rendered? |
+| --- | --- | --- |
+| `content/resume/` | The resume: compact, factual, one bullet per achievement. The source of current facts and numbers. | Yes: `/resume/`, plus titles and dates in the home timeline |
+| `content/site/` | Site copy that is not resume content: `thesis.md` (home standfirst), `about.md` (about block), `contact.md` (contact invitation), `timeline.md` (one-line role summaries) | Yes: home page |
+| `content/notes/` | Notes, long or short, Markdown with TOML front matter | Yes: `/notes/` |
+| `config.toml` | Site metadata and home-page copy (tagline, kicker, description) | Yes |
+| `IDENTITY.md` | Internal brief: how Cesar sees himself as a leader | **No** |
+
+`IDENTITY.md` is a writing brief, not content. Use it to decide what to
+emphasise, which stories to expand and what tone to take. Do not quote it,
+publish its self-descriptions ("systems-minded, people-oriented") or its
+private sections (growth edges, direction), and do not take facts from it:
+facts come from `content/resume/`. On the site, the kind of leader he is
+should show through concrete stories, not adjectives.
+
+The resume stays the compact source of truth. Longer write-ups on the site
+expand resume bullets; they never replace them, and the resume never depends
+on them. If a fact changes, change it in `content/resume/`; published notes
+keep the facts they were written with.
 
 ## Quick start
 
@@ -18,33 +74,44 @@ Requires Python 3.11+.
 ```
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
-python build.py
+python build.py            # add --drafts to include draft notes
 python -m http.server -d dist
 ```
 
 Then open http://localhost:8000. Rebuild after every change; `dist/` is
 generated and git-ignored.
 
+## Pages
+
+| URL | Template | Notes |
+| --- | --- | --- |
+| `/` | `home.html` | Headline and thesis, Notes, About (with timeline), Recommendations, Contact |
+| `/resume/` | `resume.html` | The printable resume and PDF source. Standalone, own stylesheet (`resume.css`). Its only job is the PDF; the screen view is a print preview |
+| `/notes/` | `notes.html` | All notes, newest first |
+| `/notes/<slug>/` | `note.html` | One note |
+| `/notes/feed.xml` | (build.py) | Atom feed |
+| `/llms.txt` | (build.py) | Plain Markdown resume plus notes list |
+| `/sitemap.xml` | (build.py) | |
+
 ## Project layout
 
 ```
-config.toml        site metadata, contact, social links, section order
-content/*.md       all the resume text
-templates/         index.html (Jinja2) and icons/icon-<name>.html (SVG)
-static/            copied as-is: style.css, fonts/, images/avatar.jpg, favicon.png
-build.py           the generator; writes everything to dist/
+config.toml          metadata, home copy, resume sections, links
+content/resume/*.md  the resume (see formats below)
+content/site/*.md    site copy (thesis.md, about.md, contact.md, timeline.md)
+content/notes/*.md   notes
+templates/           base.html, home.html, notes.html, note.html, resume.html
+static/              copied as-is: site.css, resume.css, fonts/, favicon.png
+build.py             the generator; writes everything to dist/
 .github/workflows/pages.yml   build and deploy on push to main
 ```
 
-## Editing the content
-
-Content lives in `content/`. Which files are shown, and in what order, is set
-by `sections` in `config.toml`.
+## Resume content (`content/resume/`)
 
 | File | Format |
 | --- | --- |
 | `intro.md` | One plain Markdown paragraph |
-| `impact.md`, `skills.md` | One bullet per item |
+| `impact.md`, `skills.md` | One bullet per item. Impact bullets start with `**Label:**` |
 | `experience.md`, `education.md`, `recommendations.md` | One `##` per entry (company, school or person), then `###` lines for details (position, dates), then the Markdown body |
 
 Example entry:
@@ -61,35 +128,92 @@ Example entry:
 
 Notes:
 
+- The home timeline shows each role's title (without the parenthetical) and
+  years. Its summary comes from `content/site/timeline.md`; a role missing
+  there falls back to its first bullet's bold lead.
 - Consecutive `experience.md` entries with the same `##` title are grouped
-  under one company heading.
-- `recommendations` is not in `sections` by default, so it is not rendered.
-  Add it to the list to show it on screen; it is always hidden in print.
+  under one company heading on the resume.
+- `recommendations.md` is shown on the home page only; the resume
+  cannot render it. Details are the person's current role, then how they
+  worked with Cesar and the year (`### Managed Cesar, 2017`), shown in the
+  caption. Quote verbatim; mark cuts with `[...]`.
 - Typographic quotes and dashes are generated by Markdown (`smarty`), so write
   plain ASCII.
 
+## Site copy (`content/site/`)
+
+HTML comments are stripped, so drafting notes can sit in the files.
+
+- `thesis.md`, `about.md`, `contact.md` - plain Markdown paragraphs.
+  `contact.md` sits under the email address at the bottom of the home page.
+- `timeline.md` - one `##` per role with the job title exactly as in
+  `experience.md`, an optional `### Company` (the resume's `##` line) when a
+  title appears at more than one company, then one line. Describe what the
+  role was about, not what it achieved; no numbers. The build fails if an
+  entry matches no role.
+
+## Notes (`content/notes/`)
+
+Notes can be long or short: an essay, or one observation in a paragraph.
+The bar to publish is deliberately low. The file name is the URL slug.
+Front matter is TOML between `+++` lines; only `title` and `date` are
+required:
+
+```
++++
+title = "When prototypes become cheap, attention becomes expensive"
+date = 2027-03-01
+summary = "Optional. Shown in lists, the feed and the page description."
+tags = ["engineering"]   # optional
+status = "published"     # optional; "draft" is skipped unless built with --drafts
++++
+
+Markdown body. `##` for sections, `>` for a pull quote.
+```
+
+Without a `summary`, the start of the first paragraph is used.
+
+`content/notes/attention-is-the-constraint.md` is the thesis essay; the
+home page links to it under the thesis (`home.thesis_note` in
+`config.toml`).
+
 ## Configuration (`config.toml`)
 
-- `title`, `description`, `url` - page metadata
-- `name`, `headline`, `email` - header text
-- `contact` - items in the header line. Use `{ text = "...", print_only = true }`
-  to keep one off the screen (e.g. phone number)
-- `show_avatar`, `looking_for_work` - toggles
-- `sections` - order and visibility; remove a name to hide it
-- `[[links]]` - `label`, `url`, `icon`, plus optional `in_header` (also print
-  the URL in the contact line), `print_only` (no icon on screen) and `rel`
+- `url`, `name`, `headline`, `email`, `description` - metadata
+  (`headline` and `description` are the resume's)
+- `contact` - resume header line. `{ text = "...", print_only = true }`
+  keeps an item off the screen (e.g. phone number)
+- `[home]` - `title`, `description` (site meta description), `tagline`
+  (Markdown; `*...*` sets the accent italic), `kicker`, `masthead`,
+  `lead_quote`, `thesis_note`, `thesis_teaser` (hook line under the
+  thesis note title)
+- `[resume]` - `title`, `sections` (order and visibility on `/resume/`; any
+  of `impact`, `skills`, `experience`, `education`)
+- `[[links]]` - `label`, `url`, plus optional `in_header` (also put the URL in
+  the resume contact line), `print_only` (resume only, not on the site) and
+  `rel`
 
-To support a new `icon` value, add `templates/icons/icon-<name>.html`.
+## Styling
 
-## Styling and print
+- `static/site.css` - the site. Colours are Tokyo Night Moon
+  (folke/tokyonight.nvim), one job per hue: orange accent, blue links and
+  interaction, green for the current role. Type: Instrument Serif (display), Newsreader (text), JetBrains Mono
+  (small labels only), all self-hosted.
+- `static/resume.css` - the resume, Tokyo Night Day on screen, white paper
+  in print. Rules for unused elements were pruned, so check it when adding
+  markup.
 
-- `static/style.css` is plain, hand-written CSS. Rules for unused elements
-  were pruned, so check it when adding new markup.
-- Print targets two A4 pages and ATS-friendly text extraction: one column, no
-  letter-spacing on headings, and fonts self-hosted in `static/fonts/` so the
-  PDF embeds TrueType fonts. If you add a font weight or style used in print,
-  add its `@font-face` too, or Chrome synthesizes a Type 3 font. Check with
-  `pdffonts` and `pdftotext` after printing.
+## Print and PDF
+
+`/resume/` is the PDF source: open it and use "Print / save as PDF". The
+print output was kept pixel-identical through the site redesign; treat any
+change to it as deliberate.
+It targets two A4 pages and ATS-friendly text extraction: one column, no
+letter-spacing on headings, and Source Sans 3 self-hosted in
+`static/fonts/` so the PDF embeds TrueType fonts. If you add a font weight or
+style used in print, add its `@font-face` too, or Chrome synthesizes a Type 3
+font. Check with `pdfinfo` (2 pages), `pdffonts` and `pdftotext` after
+printing.
 
 ## Publishing
 
@@ -99,6 +223,9 @@ repository settings, Pages > Source must be set to "GitHub Actions".
 
 ## Credits
 
-Visual design based on [resume-template](https://github.com/jglovier/resume-template)
-by Joel Glovier. Font: [Source Sans 3](https://github.com/adobe-fonts/source-sans)
-(SIL Open Font License).
+Resume design based on [resume-template](https://github.com/jglovier/resume-template)
+by Joel Glovier. Fonts: [Source Sans 3](https://github.com/adobe-fonts/source-sans),
+[Instrument Serif](https://github.com/Instrument/instrument-serif),
+[Newsreader](https://github.com/productiontype/Newsreader),
+[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) (all SIL Open
+Font License). Colours: [Tokyo Night](https://github.com/folke/tokyonight.nvim).

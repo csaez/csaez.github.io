@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% set depth = 2 %}
+{% block title %}{{ note.title }} - {{ site.name }}{% endblock %}
+{% block description %}{{ note.summary }}{% endblock %}
+{% block canonical %}/notes/{{ note.slug }}/{% endblock %}
+
+{% block main %}
+  <article>
+    <header class="article-head">
+      <p class="kicker"><a class="accent" href="../">Notes</a>{% for t in note.tags %} &nbsp;/&nbsp; {{ t }}{% endfor %}</p>
+      <h1>{{ note.title }}</h1>
+      <p class="dek">{{ note.summary }}</p>
+      <div class="byline meta">
+        <span>{{ site.name }}</span>
+        <time datetime="{{ note.date.isoformat() }}">{{ note.date.strftime("%-d %B %Y") }}</time>
+        <span>{{ [1, (note.words / 220) | round | int] | max }} min read</span>
+        {% if note.draft %}<span class="accent">Draft, not published</span>{% endif %}
+      </div>
+    </header>
+
+    <div class="prose">
+      {{ note.html | safe }}
+      <nav class="tags meta" aria-label="More notes">
+        {% if older %}<a class="link" href="../{{ older.slug }}/">&larr; {{ older.title }}</a> &nbsp;/&nbsp; {% endif %}
+        <a class="link" href="../">All notes</a>
+        {% if newer %} &nbsp;/&nbsp; <a class="link" href="../{{ newer.slug }}/">{{ newer.title }} &rarr;</a>{% endif %}
+      </nav>
+    </div>
+  </article>
+{% endblock %}

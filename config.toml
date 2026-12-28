@@ -1,46 +1,58 @@
-title = "Cesar Saez - Engineering Leader - Resume"
-description = "Engineering Leader - Delivery, Developer Productivity & AI-Native Engineering"
 url = "https://www.cesarsaez.com"
-
 name = "Cesar Saez"
 headline = "Engineering Leader - Delivery, Developer Productivity & AI-Native Engineering"
 email = "hi@cesarsaez.com"
-# Shown in the header (screen and print), followed by links with in_header.
+# Resume meta description; the site's is home.description.
+description = "Engineering Leader - Delivery, Developer Productivity & AI-Native Engineering"
+# Shown in the resume header (screen and print), followed by links with in_header.
 # Use { text = "...", print_only = true } to keep an item off the screen.
 contact = [
   "London, UK",
   { text = "+44 730 756 4233", print_only = true },
   "hi@cesarsaez.com",
 ]
-show_avatar = true
-looking_for_work = true
 
+# Home page copy that is not resume content. Markdown is allowed in tagline.
+# The thesis, the about block and the timeline summaries live in content/site/.
+[home]
+title = "Cesar Saez - Making room for better engineering"
+# DRAFT by the agent: the site's meta description, rewrite in your voice.
+description = "Notes by Cesar Saez, an engineering leader in London, on why shipping now depends on human attention, when creating things is cheap."
+tagline = "Making room for *better engineering.*"
+kicker = ["Engineering leader", "London", "20+ years in software"]
+masthead = "Notes on engineering, delivery and leadership"
+# Recommendation (by ## name in recommendations.md) set large; the rest follow small.
+lead_quote = "Josh Murtack"
+# Note (by slug) linked under the thesis once it is published.
+thesis_note = "attention-is-the-constraint"
+# DRAFT by the agent: one-line hook under the thesis note title.
+thesis_teaser = "A request that waited six months for an afternoon of building and an hour of deciding, and what it says about where delivery really stalls."
+
+[resume]
+title = "Cesar Saez - Engineering Leader - Resume"
 # Order here is the order on the page. Remove a name to hide the section.
 sections = ["impact", "skills", "experience", "education"]
 
-# Rendered as icons on screen. in_header = true also prints the URL in the contact line.
-# print_only = true hides the icon on screen (e.g. a link to the site itself).
+# Links in the site's contact section. in_header = true also puts the URL in
+# the resume's contact line; print_only = true keeps it off the site (e.g. a
+# link to the site itself, which only makes sense on the PDF).
 [[links]]
 label = "GitHub"
 url = "https://github.com/csaez"
 in_header = true
-icon = "github"
 
 [[links]]
 label = "Mastodon"
 url = "https://hachyderm.io/@cesarsaez"
-icon = "mastodon"
 rel = "me"
 
 [[links]]
 label = "LinkedIn"
 url = "https://www.linkedin.com/in/cesarsaez"
 in_header = true
-icon = "linkedin"
 
 [[links]]
 label = "Website"
 url = "https://www.cesarsaez.com"
 in_header = true
 print_only = true
-icon = "website"

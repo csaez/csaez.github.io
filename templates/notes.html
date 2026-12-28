@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% set depth = 1 %}
+{% block title %}Notes - {{ site.name }}{% endblock %}
+{% block description %}Notes by {{ site.name }} on engineering organisations, attention, delivery and leadership.{% endblock %}
+{% block canonical %}/notes/{% endblock %}
+
+{% block main %}
+  <header class="article-head">
+    <p class="kicker"><span class="accent">Notes</span> &nbsp;/&nbsp; {{ notes | length }} so far &nbsp;/&nbsp; <a class="link" href="feed.xml">Atom feed</a></p>
+    <h1>Notes</h1>
+    <p class="dek">Long and short notes on engineering organisations, attention, delivery and leadership. Some are essays, some are a single observation.</p>
+  </header>
+
+  <section class="section" aria-label="All notes">
+    {% if not notes %}<p class="empty">The first notes are being written.</p>{% endif %}
+    <ul class="notes">
+      {% for n in notes %}
+      <li><a href="{{ n.slug }}/"><span class="meta">{{ n.date.strftime("%d %b %Y") }}{% if n.draft %} <span class="accent">draft</span>{% endif %}</span><h3>{{ n.title }}</h3><p>{{ n.summary }}</p></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}
