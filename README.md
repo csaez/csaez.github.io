@@ -41,7 +41,7 @@ thesis doesn't name it, and the site never positions Cesar as an AI
 specialist.
 
 The visual direction is a technical journal: editorial typography and
-hairline rules, Tokyo Night Moon colours, no hero image. Understated over
+hairline rules, Tokyo Night Moon colours, dark only, no hero image. Understated over
 flashy; no stock imagery, gradients, decorative illustrations or animated
 backgrounds. A visual earns its place only if it says something on its own.
 
@@ -85,10 +85,10 @@ generated and git-ignored.
 
 | URL | Template | Notes |
 | --- | --- | --- |
-| `/` | `home.html` | Headline and thesis, Notes, About (with timeline), Recommendations, Contact |
-| `/resume/` | `resume.html` | The printable resume and PDF source. Standalone, own stylesheet (`resume.css`). Its only job is the PDF; the screen view is a print preview |
+| `/` | `home.html` | Headline, thesis and a "Start here" link to the thesis note, Notes (without the thesis note), About (with timeline), Recommendations, Contact |
+| `/resume/` | `resume.html` | The printable resume and PDF source. On screen it is a site page (masthead, footer, site type); in print only `resume.css` applies |
 | `/notes/` | `notes.html` | All notes, newest first |
-| `/notes/<slug>/` | `note.html` | One note |
+| `/notes/<slug>/` | `note.html` | One note, a reply-by-email line and "Keep reading" (two related notes: shared tags first, then nearest in date) |
 | `/notes/feed.xml` | (build.py) | Atom feed |
 | `/llms.txt` | (build.py) | Plain Markdown resume plus notes list |
 | `/sitemap.xml` | (build.py) | |
@@ -100,7 +100,9 @@ config.toml          metadata, home copy, resume sections, links
 content/resume/*.md  the resume (see formats below)
 content/site/*.md    site copy (thesis.md, about.md, contact.md, timeline.md)
 content/notes/*.md   notes
-templates/           base.html, home.html, notes.html, note.html, resume.html
+templates/           base.html, home.html, notes.html, note.html, resume.html,
+                     _masthead.html, _footer.html (shared with the resume),
+                     _macros.html (the notes list, shared)
 static/              copied as-is: site.css, resume.css, fonts/, favicon.png
 build.py             the generator; writes everything to dist/
 .github/workflows/pages.yml   build and deploy on push to main
@@ -171,6 +173,11 @@ status = "published"     # optional; "draft" is skipped unless built with --draf
 Markdown body. `##` for sections, `>` for a pull quote.
 ```
 
+Each `##` section gets an id and a hover link, so it can be shared
+directly. Notes of 1,500+ words or 4+ sections also get a contents list,
+beside the text on wide screens and above it otherwise (thresholds in
+`build.py`, `TOC_MIN_WORDS` and `TOC_MIN_SECTIONS`).
+
 Without a `summary`, the start of the first paragraph is used.
 
 `content/notes/attention-is-the-constraint.md` is the thesis essay; the
@@ -195,22 +202,31 @@ home page links to it under the thesis (`home.thesis_note` in
 
 ## Styling
 
-- `static/site.css` - the site. Colours are Tokyo Night Moon
-  (folke/tokyonight.nvim), one job per hue: orange accent, blue links and
-  interaction, green for the current role. Type: Instrument Serif (display), Newsreader (text), JetBrains Mono
-  (small labels only), all self-hosted.
-- `static/resume.css` - the resume, Tokyo Night Day on screen, white paper
-  in print. Rules for unused elements were pruned, so check it when adding
+- `static/site.css` - the site. Colours are Tokyo Night
+  Moon (folke/tokyonight.nvim), dark only. One job per hue: orange accent (headline, email,
+  marks inside an article), blue links and interaction, green for the
+  current role. Type: Instrument Serif (display), Newsreader (text),
+  JetBrains Mono (small labels only), all self-hosted.
+- Layout uses two left edges: the page edge for headlines and furniture
+  (dates, kickers), and a reading column indented by `--indent` for
+  everything you read. Below 760px they collapse into one.
+- Navigation: a sticky masthead (static on mobile), a footer site map on
+  every page, and a reading-progress bar on notes (CSS scroll timeline, no
+  script; hidden where unsupported or with reduced motion).
+- `static/resume.css` - the resume, set like a note in the site's type on
+  screen and in print. `resume.html` also loads `site.css` with
+  `media="screen"` for the masthead, footer and palette; print depends on
+  `resume.css` alone (the same type on white, darker ink). Rules for unused elements were pruned, so check it when adding
   markup.
 
 ## Print and PDF
 
 `/resume/` is the PDF source: open it and use "Print / save as PDF". The
-print output was kept pixel-identical through the site redesign; treat any
-change to it as deliberate.
-It targets two A4 pages and ATS-friendly text extraction: one column, no
-letter-spacing on headings, and Source Sans 3 self-hosted in
-`static/fonts/` so the PDF embeds TrueType fonts. If you add a font weight or
+print matches the screen typography (Instrument Serif, Newsreader,
+JetBrains Mono) on white paper.
+It targets two A4 pages and ATS-friendly text extraction: one column, text
+in reading order, no letter-spacing on headings or dates, and all fonts
+self-hosted in `static/fonts/` so the PDF embeds TrueType fonts. If you add a font weight or
 style used in print, add its `@font-face` too, or Chrome synthesizes a Type 3
 font. Check with `pdfinfo` (2 pages), `pdffonts` and `pdftotext` after
 printing.
@@ -223,9 +239,8 @@ repository settings, Pages > Source must be set to "GitHub Actions".
 
 ## Credits
 
-Resume design based on [resume-template](https://github.com/jglovier/resume-template)
-by Joel Glovier. Fonts: [Source Sans 3](https://github.com/adobe-fonts/source-sans),
-[Instrument Serif](https://github.com/Instrument/instrument-serif),
+Resume originally based on [resume-template](https://github.com/jglovier/resume-template)
+by Joel Glovier. Fonts: [Instrument Serif](https://github.com/Instrument/instrument-serif),
 [Newsreader](https://github.com/productiontype/Newsreader),
 [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) (all SIL Open
 Font License). Colours: [Tokyo Night](https://github.com/folke/tokyonight.nvim).

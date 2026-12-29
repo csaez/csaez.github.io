@@ -1,0 +1,18 @@
+{#- Site masthead, shared by base.html and resume.html. -#}
+{%- set root = "../" * depth if depth else "" -%}
+{%- set home = root or "./" -%}
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="page masthead-bar">
+    <a class="nameplate" href="{{ home }}"{% if page == "home" %} aria-current="page"{% endif %}>{{ site.name }}</a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{ root }}notes/"{% if page == "notes" %} aria-current="{{ 'page' if not note else 'true' }}"{% endif %}>Notes</a>
+      <a href="{{ home }}#about">About</a>
+      <a href="{{ root }}resume/"{% if page == "resume" %} aria-current="page"{% endif %}>Resume</a>
+      <a href="{{ home }}#contact">Contact</a>
+    </nav>
+  </div>
+  {%- if note %}
+  <div class="progress" aria-hidden="true"></div>
+  {%- endif %}
+</header>

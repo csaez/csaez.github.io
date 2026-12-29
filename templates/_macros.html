@@ -1,0 +1,17 @@
+{#- Shared by home.html and notes.html. prefix is the path from the page to /notes/. -#}
+{% macro note_list(items, prefix="") %}
+<ul class="notes">
+  {% for n in items %}
+  <li>
+    <a href="{{ prefix }}{{ n.slug }}/">
+      <span class="meta"><time datetime="{{ n.date.isoformat() }}">{{ n.date.strftime("%-d %b %Y") }}</time>{% if n.draft %} <span class="accent">Draft</span>{% endif %}</span>
+      <span class="note-body">
+        <span class="note-title">{{ n.title }}</span>
+        <span class="note-summary">{{ n.summary }}</span>
+        <span class="meta note-read">{{ [1, (n.words / 220) | round | int] | max }} min read</span>
+      </span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}

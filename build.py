@@ -48,10 +48,39 @@ class Note(NamedTuple):
     draft: bool
     html: str
     words: int
+    toc: list[tuple[str, str]]
 
 
 def md(text: str) -> str:
     return markdown.markdown(text, extensions=["sane_lists", "smarty"])
+
+
+# Notes with this many words, or sections, get a contents list.
+TOC_MIN_WORDS = 1500
+TOC_MIN_SECTIONS = 4
+
+
+def render_note(body: str) -> tuple[str, list[tuple[str, str]]]:
+    """Note HTML with linkable ``##`` sections, plus (id, title) per section."""
+    converter = markdown.Markdown(
+        extensions=["sane_lists", "smarty", "toc"],
+        extension_configs={
+            "toc": {
+                "toc_depth": "2-2",
+                "permalink": "#",
+                "permalink_class": "anchor",
+                "permalink_title": "Link to this section",
+            }
+        },
+    )
+    html = converter.convert(body)
+    sections = [(s["id"], s["name"]) for s in getattr(converter, "toc_tokens", [])]
+    return html, sections
+
+
+def strip_anchors(html: str) -> str:
+    """Drop section permalinks, which point nowhere outside the page (feed)."""
+    return re.sub(r'<a class="anchor"[^>]*>#</a>', "", html)
 
 
 def unwrap(html: str) -> str:
@@ -229,6 +258,9 @@ def parse_note(path: Path) -> Note:
     if status not in ("published", "draft"):
         sys.exit(f"{path}: status must be 'published' or 'draft'")
     body = strip_comments(m.group(2))
+    html, sections = render_note(body)
+    words = len(body.split())
+    long_note = words >= TOC_MIN_WORDS or len(sections) >= TOC_MIN_SECTIONS
     return Note(
         slug=path.stem,
         title=meta["title"],
@@ -236,8 +268,9 @@ def parse_note(path: Path) -> Note:
         summary=meta.get("summary") or first_sentences(body),
         tags=meta.get("tags", []),
         draft=status == "draft",
-        html=md(body),
-        words=len(body.split()),
+        html=html,
+        words=words,
+        toc=sections if long_note else [],
     )
 
 
@@ -245,6 +278,18 @@ def load_notes(drafts: bool) -> list[Note]:
     notes = [parse_note(p) for p in sorted((CONTENT / "notes").glob("*.md"))]
     notes = [n for n in notes if drafts or not n.draft]
     return sorted(notes, key=lambda n: n.date, reverse=True)
+
+
+def related_notes(note: Note, notes: list[Note], limit: int = 2) -> list[Note]:
+    """Other notes to read next: shared tags first, then the nearest in date."""
+    others = [n for n in notes if n != note]
+    return sorted(
+        others,
+        key=lambda n: (
+            -len(set(n.tags) & set(note.tags)),
+            abs((n.date - note.date).days),
+        ),
+    )[:limit]
 
 
 def build_feed(site: dict, notes: list[Note]) -> str:
@@ -258,7 +303,7 @@ def build_feed(site: dict, notes: list[Note]) -> str:
     <id>{base}/notes/{n.slug}/</id>
     <updated>{n.date.isoformat()}T00:00:00Z</updated>
     <summary>{escape(n.summary)}</summary>
-    <content type="html">{escape(n.html)}</content>
+    <content type="html">{escape(strip_anchors(n.html))}</content>
   </entry>"""
         for n in notes
     )
@@ -368,12 +413,12 @@ def main() -> None:
     )
     write("notes/feed.xml", build_feed(site, notes))
     note_tpl = env.get_template("note.html")
-    for i, n in enumerate(notes):
-        newer = notes[i - 1] if i > 0 else None
-        older = notes[i + 1] if i + 1 < len(notes) else None
+    for n in notes:
         write(
             f"notes/{n.slug}/index.html",
-            note_tpl.render(site=site, page="notes", note=n, newer=newer, older=older),
+            note_tpl.render(
+                site=site, page="notes", note=n, related=related_notes(n, notes)
+            ),
         )
     paths = ["/", "/resume/", "/notes/"]
     paths += [f"/notes/{n.slug}/" for n in notes if not n.draft]

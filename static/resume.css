@@ -1,400 +1,119 @@
-/* Self-hosted so print embeds real TrueType fonts (Google Fonts CSS produced
-   Type 3 fonts in the PDF, which some ATS parsers handle badly). */
-@font-face {
-  font-family: "Source Sans 3";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/source-sans-3-400.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Source Sans 3";
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/source-sans-3-400-italic.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Source Sans 3";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("fonts/source-sans-3-600.woff2") format("woff2");
-}
-/* Without this, bold film titles in bullets get a synthesized Type 3 font. */
-@font-face {
-  font-family: "Source Sans 3";
-  font-style: italic;
-  font-weight: 600;
-  font-display: swap;
-  src: url("fonts/source-sans-3-600-italic.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Source Sans 3";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("fonts/source-sans-3-700.woff2") format("woff2");
-}
+/* Resume: screen page and print/PDF source, set like a note. site.css loads
+   with media="screen" for the masthead, footer and palette; this file holds
+   the resume itself for both media, plus the print overrides at the end.
 
-/* Tokyo Night Day (folke/tokyonight.nvim): the page is a sheet of paper,
-   on screen and in print. Day's own fg is blue, so ink tones come from the
-   Moon/Night side of the family; Day's mid greys fail WCAG AA for body text. */
+   Print rules for ATS parsers: one column, text in reading order, no
+   letter-spacing (it extracts as "S K I L L S"), and every face used in print
+   declared below so Chrome embeds TrueType instead of synthesizing Type 3. */
+
+@font-face { font-family: "Display"; font-weight: 400; font-display: swap; src: url("fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Text"; font-weight: 400; font-display: swap; src: url("fonts/newsreader-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Text"; font-weight: 400; font-style: italic; font-display: swap; src: url("fonts/newsreader-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Text"; font-weight: 500; font-display: swap; src: url("fonts/newsreader-latin-500-normal.woff2") format("woff2"); }
+/* Bold film titles in bullets (strong > em). */
+@font-face { font-family: "Text"; font-weight: 500; font-style: italic; font-display: swap; src: url("fonts/newsreader-latin-500-italic.woff2") format("woff2"); }
+@font-face { font-family: "Mono"; font-weight: 400; font-display: swap; src: url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+
+/* Same tokens as site.css, so print works without it. On screen site.css
+   sets the same values. */
 :root {
-  --text: #222436; /* moon bg */
-  --body: #444a73; /* moon terminal_black */
-  --muted: #565f89; /* night comment */
-  --accent: #3760bf; /* day fg */
-  --rule: #c4c8da; /* day bg_highlight */
-  --bg: #e1e2e7; /* day bg */
-  --selection: #b7c1e3; /* day bg_visual */
-  --item-body: var(--body);
-  color-scheme: light;
+  --bg: #1e2030;
+  --hair: #2f334d;
+  --rule: #444a73;
+  --ink: #c8d3f5;
+  --text: #a9b1d6;
+  --muted: #828bb8;
+  --accent: #ff966c;
+  --link: #82aaff;
+  --display: "Display", "Times New Roman", serif;
+  --serif: "Text", Georgia, serif;
+  --mono: "Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+.resume { margin-left: var(--indent, 0); max-width: var(--measure, 40rem); }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  background: var(--bg);
-}
-
-body {
-  margin: 0;
-  font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
-  font-size: 18px;
-  line-height: 1.6;
-  color: var(--text);
-  background: var(--bg);
-}
-
-a {
-  color: var(--accent);
-  text-decoration: none;
-}
-a:hover {
-  text-decoration: underline;
-}
-
-h1, h2, h3, h4, p, ul, figure, blockquote {
-  margin: 0;
-}
-
-::selection {
-  background: var(--selection);
-  color: var(--text);
-}
-
-/* Source Sans 3 is narrow, so a pixel width gives ~95 chars per line; cap the
-   measure in ch to stay near the readable 65-80. */
-.wrapper {
-  max-width: calc(72ch + 48px);
-  margin: 0 auto;
-  padding: 3rem 24px 4rem;
-}
-
-/* Header */
-
-.page-header {
-  padding-bottom: 1.5rem;
-  margin-bottom: 1.75rem;
-  border-bottom: 3px solid var(--accent);
-}
-.header-name {
-  font-size: 2.6rem;
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--accent);
-}
-
-.header-title {
-  font-size: 1.3rem;
-  font-weight: 600;
-  margin-top: 0.2rem;
-}
-.header-contact {
-  margin-top: 0.35rem;
-  font-size: 0.95rem;
-  color: var(--muted);
-}
-.header-contact a {
-  color: var(--muted);
-}
-.sep {
-  color: var(--rule);
-}
-
-/* Sections */
-
-.summary {
-  font-size: 1.1rem;
-  margin-bottom: 2rem;
-}
-
-.content-section {
-  margin-bottom: 2.25rem;
-}
-.section-title {
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-  padding-bottom: 0.3rem;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid var(--rule);
-}
-
-ul {
-  padding-left: 1.15rem;
-}
-li {
-  margin-bottom: 0.6rem;
-}
-li::marker {
-  color: var(--accent);
-}
-/* Bullets lead with a bold sentence. Dark lead over lighter detail lets the
-   eye skim the leads only, instead of one uniform block of text. */
-.role-body li,
-.section-impact li {
-  color: var(--item-body);
-}
-.role-body li strong,
-.section-impact li strong {
-  font-weight: 600;
-  color: var(--text);
-}
-
-.section-skills .item-list {
-  list-style: none;
-  padding-left: 0;
-}
-/* Label column; the text after <strong> becomes its own grid cell. */
-.section-skills li {
-  display: grid;
-  grid-template-columns: 11rem 1fr;
-  column-gap: 1rem;
-  color: var(--body);
-}
-.section-skills li strong {
-  font-weight: 600;
-  color: var(--text);
-  white-space: nowrap;
-}
-
-.company {
-  margin-bottom: 2.75rem;
-}
-.company-name {
-  font-size: 1.2rem;
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--text);
-}
-.role {
-  margin-top: 0.75rem;
-}
-.role + .role {
-  margin-top: 1.75rem;
-}
-/* Role titles were smaller than the bullets under them and read as just
-   another bullet; they need to be the strongest thing inside a company. */
-.role-line {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  column-gap: 1rem;
-  font-size: 1.08rem;
-  font-weight: 700;
-  line-height: 1.3;
-  margin-bottom: 0.6rem;
-}
-/* Tighter lines inside a bullet, more air between bullets: each bullet reads
-   as one chunk instead of the list reading as one block. */
-.role-body li {
-  line-height: 1.5;
-  margin-bottom: 0.9rem;
-}
-.role-body li:last-child {
-  margin-bottom: 0;
-}
-@media screen {
-  .role-body {
-    padding-left: 1rem;
-    border-left: 2px solid var(--rule);
-  }
-}
-/* The " | " separator keeps title and dates apart in extracted text while
-   flexbox pushes the dates to the right visually. */
-.role-line .sep {
-  font-size: 0;
-}
-.role-dates {
-  font-weight: 400;
-  color: var(--muted);
-  white-space: nowrap;
-}
-.role-note {
-  color: var(--muted);
-}
-
-@media (max-width: 600px) {
-  .wrapper {
-    padding-top: 1.5rem;
-  }
-  .header-name {
-    font-size: 2.2rem;
-  }
-  .section-skills li {
-    display: block;
-  }
-  /* Long titles wrap and push the dates to a lone right-aligned line, which
-     reads as detached; stack them under the title instead. */
-  .role-line {
-    flex-direction: column;
-    row-gap: 0.15rem;
-  }
-  .role-dates {
-    font-size: 0.95rem;
-  }
-}
-
-.print-only {
-  display: none;
-}
-
-/* Screen toolbar: back to the site and print. Never printed. */
-.toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 2rem;
-  font-size: 0.95rem;
-}
-.toolbar a {
-  color: var(--muted);
-}
+/* Toolbar: screen only. */
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: clamp(2.5rem, 6vw, 5rem); }
 .print-button {
-  padding: 0.4rem 1rem;
-  border: 2px solid var(--accent);
-  border-radius: 6px;
-  background: var(--accent);
-  color: var(--bg);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+  padding: 0.5rem 0.9rem; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer;
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
 }
-.print-button:hover {
-  background: transparent;
-  color: var(--accent);
+.print-button:hover { border-color: var(--link); color: var(--link); }
+
+/* Header, like a note's head: title, dek, byline rule. */
+.header-name { margin-top: 1rem; font-family: var(--display); font-weight: 400; font-size: clamp(2.6rem, 5vw, 3.8rem); line-height: 0.95; letter-spacing: -0.01em; color: var(--ink); }
+.header-title { margin-top: 0.9rem; font-size: 1.2rem; line-height: 1.45; font-style: italic; }
+.header-contact { margin-top: 1.25rem; padding: 0.6rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--hair); font-family: var(--mono); font-size: 0.74rem; line-height: 1.7; color: var(--muted); }
+.header-contact a { color: var(--muted); transition: color 0.2s; }
+.header-contact a:hover { color: var(--link); }
+.sep { color: var(--rule); }
+.print-only { display: none; }
+
+.summary { margin-top: 1.75rem; font-size: 1.12rem; line-height: 1.6; color: var(--ink); }
+.summary p + p { margin-top: 0.8em; }
+
+/* Sections, like a note's h2. */
+.content-section { margin-top: 2.75rem; }
+.section-title { padding-bottom: 0.4rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--hair); font-family: var(--display); font-weight: 400; font-size: 1.85rem; line-height: 1.05; color: var(--ink); }
+
+.resume ul { display: grid; gap: 0.55rem; }
+.resume li { position: relative; padding-left: 1.2em; font-size: 1rem; line-height: 1.55; }
+.resume li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 0.6em; border-top: 1px solid var(--accent); }
+.resume li strong { font-weight: 500; color: var(--ink); }
+
+/* Skills: label column in small type, list beside it. */
+.section-skills li { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); column-gap: 1rem; padding-left: 0; }
+.section-skills li::before { display: none; }
+.section-skills li strong { font-weight: 400; color: var(--muted); font-style: italic; }
+
+.company + .company { margin-top: 2rem; }
+.company-name { font-family: var(--serif); font-weight: 500; font-size: 1.2rem; line-height: 1.3; color: var(--ink); }
+.role { margin-top: 0.5rem; }
+.role + .role { margin-top: 1.4rem; }
+.role-line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 1rem; margin-bottom: 0.55rem; font-weight: 400; font-style: italic; font-size: 1.05rem; line-height: 1.4; color: var(--text); }
+/* The " | " keeps title and dates apart in extracted text; flex does it visually. */
+.role-line .sep { font-size: 0; }
+.role-dates { font-style: normal; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.role-note { font-style: italic; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .section-skills li { display: block; }
+  .section-skills li strong { display: block; }
+  .role-line { flex-direction: column; row-gap: 0.1rem; }
 }
 
-/* Print: two A4 pages, one column, plain text order for ATS parsers. */
-
-@page {
-  size: A4;
-  margin: 13mm 20mm 12mm;
-}
+/* Print: two A4 pages on white, same typography as the screen. */
+@page { size: A4; margin: 12mm 17mm 11mm; }
 
 @media print {
-  /* Paper is white (browsers drop backgrounds anyway); keep the Day accent. */
-  :root {
-    --bg: #fff;
-  }
-  .no-print {
-    display: none !important;
-  }
-  .print-only {
-    display: inline;
-  }
-  body {
-    font-size: 10.5pt;
-    line-height: 1.4;
-  }
-  .wrapper {
-    max-width: none;
-    padding: 0;
-  }
-  .page-header {
-    display: block;
-    border-bottom-width: 2pt;
-    padding-bottom: 6pt;
-    margin-bottom: 8pt;
-  }
-  .header-name {
-    font-size: 22pt;
-  }
-  .header-title {
-    font-size: 12pt;
-    margin-top: 1pt;
-  }
-  .header-contact {
-    font-size: 9.5pt;
-    margin-top: 2pt;
-  }
-  .summary {
-    font-size: 10.5pt;
-    margin-bottom: 14pt;
-  }
-  .content-section {
-    margin-bottom: 14pt;
-  }
-  /* Letter-spacing makes PDF text extract as "S K I L L S", which breaks
-     section detection in ATS parsers. */
-  .section-title {
-    letter-spacing: 0;
-    font-size: 10.5pt;
-    padding-bottom: 2pt;
-    margin-bottom: 6pt;
-    break-after: avoid-page;
-  }
-  li {
-    margin-bottom: 3.5pt;
-    break-inside: avoid;
-  }
-  .section-skills li {
-    grid-template-columns: 38mm 1fr;
-    column-gap: 4mm;
-  }
-  ul {
-    padding-left: 11pt;
-  }
-  .company {
-    margin-bottom: 11pt;
-  }
-  .company-name {
-    font-size: 11.5pt;
-    break-after: avoid-page;
-  }
-  .print-only.company-repeat {
-    display: block;
-  }
-  .role {
-    margin-top: 2pt;
-  }
-  .role + .role {
-    margin-top: 8pt;
-  }
-  .role-body li {
-    font-size: inherit;
-    line-height: inherit;
-    margin-bottom: 3.5pt;
-  }
-  .role-line {
-    font-size: 10.5pt;
-    margin-bottom: 3pt;
-    break-after: avoid-page;
-    break-inside: avoid;
-  }
-  a {
-    color: inherit;
-  }
+  :root { --ink: #1a1b26; --text: #3b4063; --muted: #5f6690; --hair: #d5d8e4; --rule: #a1a6c5; --accent: #c4642a; }
+  html, body { background: #fff; }
+  body { margin: 0; font-family: var(--serif); font-size: 9.6pt; line-height: 1.38; color: var(--text); font-variant-numeric: lining-nums; }
+  h1, h2, h3, h4, p, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  .no-print, .skip, .masthead, .footer { display: none !important; }
+  .print-only { display: inline; }
+  .print-only.company-repeat { display: block; }
+  .resume { margin: 0; max-width: none; }
+
+  .header-name { margin: 0; font-size: 25pt; line-height: 1; letter-spacing: 0; }
+  .header-title { margin-top: 3pt; font-size: 11pt; }
+  .header-contact { margin-top: 6pt; padding: 3pt 0; font-size: 7.4pt; line-height: 1.4; }
+  .summary { margin-top: 8pt; font-size: 9.8pt; line-height: 1.42; }
+
+  .content-section { margin-top: 11pt; }
+  .section-title { margin-bottom: 5pt; padding-bottom: 2pt; font-size: 14pt; break-after: avoid-page; }
+  .resume ul { gap: 2.6pt; }
+  .resume li { font-size: inherit; line-height: inherit; break-inside: avoid; }
+  .resume li::before { top: 0.68em; }
+  .section-skills li { grid-template-columns: 34mm minmax(0, 1fr); column-gap: 3mm; }
+
+  .company + .company { margin-top: 8pt; }
+  .company-name { font-size: 10.6pt; break-after: avoid-page; }
+  .role { margin-top: 1pt; }
+  .role + .role { margin-top: 6pt; }
+  .role-line { margin-bottom: 2.5pt; font-size: 10pt; break-after: avoid-page; break-inside: avoid; }
+  .role-dates { font-size: 7.6pt; letter-spacing: 0; }
 }

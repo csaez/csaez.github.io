@@ -1,0 +1,24 @@
+{#- Site footer, shared by base.html and resume.html. -#}
+{%- set root = "../" * depth if depth else "" -%}
+{%- set home = root or "./" -%}
+<footer class="footer">
+  <div class="page">
+  <div class="footer-grid">
+    <div class="footer-id">
+      <a class="footer-name" href="{{ home }}">{{ site.name }}</a>
+      <p>{{ site.home.masthead }}.</p>
+    </div>
+    <nav class="footer-nav meta" aria-label="Site">
+      <a href="{{ root }}notes/">Notes</a>
+      <a href="{{ home }}#about">About</a>
+      <a href="{{ root }}resume/">Resume</a>
+      <a href="{{ root }}notes/feed.xml">Feed</a>
+    </nav>
+    <nav class="footer-nav meta" aria-label="Elsewhere">
+      <a href="mailto:{{ site.email }}">Email</a>
+      {% for l in site.links if not l.print_only %}<a href="{{ l.url }}"{% if l.rel %} rel="{{ l.rel }}"{% endif %}>{{ l.label }}</a>{% endfor %}
+    </nav>
+  </div>
+  <p class="colophon meta">Set in Instrument Serif, Newsreader and JetBrains Mono. Colours from Tokyo Night. Built with a small Python script.</p>
+  </div>
+</footer>

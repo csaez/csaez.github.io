@@ -1,47 +1,38 @@
 {% extends "base.html" %}
 {% set depth = 0 %}
-
-{% macro note_list(items) %}
-<ul class="notes">
-  {% for n in items %}
-  <li><a href="notes/{{ n.slug }}/"><span class="meta">{{ n.date.strftime("%b %Y") }}</span><h3>{{ n.title }}</h3><p>{{ n.summary }}</p></a></li>
-  {% endfor %}
-</ul>
-{% endmacro %}
+{% from "_macros.html" import note_list %}
 
 {% block main %}
   <header class="hero">
     <p class="kicker">{% for k in site.home.kicker %}{% if loop.first %}<span class="accent">{{ k }}</span>{% else %} &nbsp;/&nbsp; {{ k }}{% endif %}{% endfor %}</p>
     <h1>{{ site.home.tagline | md | unwrap | replace("<em>", "<i>") | replace("</em>", "</i>") | safe }}</h1>
-    <div class="hero-sub">
+    <div class="hero-sub col-text">
       <div class="standfirst">{{ thesis | safe }}</div>
       {% if thesis_note %}
-      <aside class="argument">
-        <p class="meta">The argument &nbsp;/&nbsp; {{ [1, (thesis_note.words / 220) | round | int] | max }} min read</p>
-        <a href="notes/{{ thesis_note.slug }}/"><h2>{{ thesis_note.title }}</h2></a>
-        {% if site.home.thesis_teaser %}<p class="teaser">{{ site.home.thesis_teaser }}</p>{% endif %}
-        <p class="kicker"><a class="link" href="notes/{{ thesis_note.slug }}/">Read the full argument &rarr;</a></p>
-      </aside>
+      <a class="lead-note" href="notes/{{ thesis_note.slug }}/">
+        <span class="meta">Start here &nbsp;/&nbsp; {{ [1, (thesis_note.words / 220) | round | int] | max }} min read</span>
+        <span class="lead-note-title">{{ thesis_note.title }} <span class="arrow" aria-hidden="true">&rarr;</span></span>
+        {% if site.home.thesis_teaser %}<span class="teaser">{{ site.home.thesis_teaser }}</span>{% endif %}
+      </a>
       {% endif %}
     </div>
   </header>
 
+  {% set more = notes | reject("equalto", thesis_note) | list %}
   <section class="section" id="notes" aria-labelledby="h-notes">
     <header class="section-head">
-      <span class="num">01</span>
       <h2 id="h-notes">Notes</h2>
-      <p class="kicker">Long and short{% if notes %} &nbsp;/&nbsp; <a class="link" href="notes/">All notes</a>{% endif %} &nbsp;/&nbsp; <a class="link" href="notes/feed.xml">Feed</a></p>
+      <p class="kicker">{% if notes %}<a class="link" href="notes/">All {{ notes | length }} notes</a> &nbsp;/&nbsp; {% endif %}<a class="link" href="notes/feed.xml">Feed</a></p>
     </header>
-    {% if notes %}{{ note_list(notes[:8]) }}{% else %}<p class="empty">The first notes are being written.</p>{% endif %}
+    {% if more %}{{ note_list(more[:6], "notes/") }}{% else %}<p class="empty col-text">More notes are on the way. Follow the <a class="link" href="notes/feed.xml">feed</a> to hear about them.</p>{% endif %}
   </section>
 
   <section class="section" id="about" aria-labelledby="h-about">
     <header class="section-head">
-      <span class="num">02</span>
       <h2 id="h-about">About</h2>
       <p class="kicker"><a class="link" href="resume/">Full resume / PDF</a></p>
     </header>
-    <div class="section-intro">{{ about | safe }}</div>
+    <div class="about col-text">{{ about | safe }}</div>
     <ol class="timeline">
       {% for org, rows in timeline %}
       <li>
@@ -60,32 +51,35 @@
   </section>
 
   {% if recommendations %}
+  {% macro caption(q) %}<figcaption><b>{{ q.title }}</b>{{ q.details[1] }}{% if q.details[0] %}<span class="rel">{{ q.details[0] }}</span>{% endif %}</figcaption>{% endmacro %}
   <section class="section" id="recommendations" aria-labelledby="h-rec">
     <header class="section-head">
-      <span class="num">03</span>
       <h2 id="h-rec">In others' words</h2>
       <p class="kicker">Recommendations</p>
     </header>
     {% set lead = recommendations | selectattr("title", "equalto", site.home.lead_quote) | first | default(recommendations[0]) %}
     <figure class="quote-lead">
       <blockquote>&ldquo;{{ lead.body | unwrap | safe }}&rdquo;</blockquote>
-      <figcaption><b>{{ lead.title }}</b>{% if lead.details[1] %}<span class="rel">{{ lead.details[1] }}</span>{% endif %}{{ lead.details[0] }}</figcaption>
+      {{ caption(lead) }}
     </figure>
     <div class="quotes">
       {% for q in recommendations if q != lead %}
       <figure>
         <blockquote>&ldquo;{{ q.body | unwrap | safe }}&rdquo;</blockquote>
-        <figcaption><b>{{ q.title }}</b>{% if q.details[1] %}<span class="rel">{{ q.details[1] }}</span>{% endif %}{{ q.details[0] }}</figcaption>
+        {{ caption(q) }}
       </figure>
       {% endfor %}
     </div>
   </section>
   {% endif %}
 
-  <section class="contact" id="contact" aria-labelledby="h-contact">
-    <p class="kicker" id="h-contact"><span class="accent">{{ "04" if recommendations else "03" }}</span> &nbsp;/&nbsp; Contact</p>
-    <p class="big">Say hello<br><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-    <div class="invite">{{ contact | safe }}</div>
-    <p class="links kicker">{% for l in site.links if not l.print_only %}<a href="{{ l.url }}"{% if l.rel %} rel="{{ l.rel }}"{% endif %}>{{ l.label }}</a>{% endfor %}<a href="resume/">Resume</a><span>London, UK</span></p>
+  <section class="section contact" id="contact" aria-labelledby="h-contact">
+    <header class="section-head">
+      <h2 id="h-contact">Say hello</h2>
+    </header>
+    <div class="col-text">
+      <p class="big"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      <div class="invite">{{ contact | safe }}</div>
+    </div>
   </section>
 {% endblock %}
