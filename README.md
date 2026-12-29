@@ -10,6 +10,17 @@ JS build step, and only two dependencies (Jinja2, Markdown).
 A personal engineering publication, not a CV site. The central line is
 "Making room for better engineering."
 
+The site has an argument, not just a slogan: creating is cheap, but
+shipping still runs through people who read, judge and decide. An
+organisation that has only moved its backlog into a review queue has
+gained nothing; to deliver, and to get anything from the new capability,
+it has to optimise for human attention. "Making room" means making room
+for attention. The thesis sits under the headline (`content/site/thesis.md`)
+and is argued in full in a note. Other notes are whatever Cesar has worked
+out; many relate to the thesis, none have to. It is framed as
+organisational change: AI is the background cause, not the subject, and
+the site doesn't position Cesar as an AI specialist.
+
 ## Site and resume
 
 They have different jobs, and the test that separates them is how fast
@@ -29,17 +40,6 @@ achievements: the thesis, notes, an about block with a light timeline
 recommendations and contact. Stories that used to be planned as case
 studies are notes: a dated note can cite facts as they stood then.
 
-The site has an argument, not just a slogan: creating is cheap, but
-shipping still runs through people who read, judge and decide. An
-organisation that has only moved its backlog into a review queue has
-gained nothing; to deliver, and to get anything from the new capability,
-it has to optimise for human attention. "Making room" means making room
-for attention. The thesis sits under the headline (`content/site/thesis.md`)
-and is argued in full in a note; further notes are its evidence. Frame it
-as organisational change. AI is the background cause, not the subject: the
-thesis doesn't name it, and the site never positions Cesar as an AI
-specialist.
-
 The visual direction is a technical journal: editorial typography and
 hairline rules, Tokyo Night Moon colours, dark only, no hero image. Understated over
 flashy; no stock imagery, gradients, decorative illustrations or animated
@@ -49,18 +49,13 @@ backgrounds. A visual earns its place only if it says something on its own.
 
 | Source | What it is | Rendered? |
 | --- | --- | --- |
-| `content/resume/` | The resume: compact, factual, one bullet per achievement. The source of current facts and numbers. | Yes: `/resume/`, plus titles and dates in the home timeline |
+| `content/resume/` | The resume: compact, factual, one bullet per achievement. The source of current facts and numbers. | Yes: `/resume/`, plus titles and years in the home timeline |
 | `content/site/` | Site copy that is not resume content: `thesis.md` (home standfirst), `about.md` (about block), `contact.md` (contact invitation), `timeline.md` (one-line role summaries) | Yes: home page |
 | `content/notes/` | Notes, long or short, Markdown with TOML front matter | Yes: `/notes/` |
 | `config.toml` | Site metadata and home-page copy (tagline, kicker, description) | Yes |
-| `IDENTITY.md` | Internal brief: how Cesar sees himself as a leader | **No** |
 
-`IDENTITY.md` is a writing brief, not content. Use it to decide what to
-emphasise, which stories to expand and what tone to take. Do not quote it,
-publish its self-descriptions ("systems-minded, people-oriented") or its
-private sections (growth edges, direction), and do not take facts from it:
-facts come from `content/resume/`. On the site, the kind of leader he is
-should show through concrete stories, not adjectives.
+On the site, the kind of leader Cesar is shows through concrete stories,
+not adjectives.
 
 The resume stays the compact source of truth. Longer write-ups on the site
 expand resume bullets; they never replace them, and the resume never depends

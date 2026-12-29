@@ -1,61 +1,35 @@
 # Agent instructions
 
-This repo is Cesar Saez's personal site. The site exposes his thinking
-(notes); the resume at `/resume/` records his achievements. See README
-"Site and resume".
-`README.md` covers purpose, sources of truth, build, content formats and
-print constraints; read it before editing.
+Cesar Saez's personal site. `README.md` is the reference: what the site is,
+the site/resume split, content formats, config and print. Read the parts
+relevant to the change.
 
-## Sources of truth
+## Hard rules
 
-- `content/resume/` is the resume and the source of current facts and
-  numbers. Keep it compact (one bullet per achievement).
-- The home page shows no numbers or achievements: only the thesis, notes, an
-  about block, a timeline (titles and dates from the resume, one-line
-  summaries from `content/site/timeline.md`) and recommendations. Don't add
-  impact figures, skills or role detail back to it.
-- Notes may cite resume facts as they stood on the note's date; they are not
-  updated afterwards.
-- `IDENTITY.md` is an internal brief, not site content and not a source of
-  facts. `build.py` does not render it.
+- Facts and numbers come from `content/resume/`. If one changes, change it
+  there; published notes keep what they said on their date.
+- Don't invent story details (why a call was made, pushback, outcomes). Ask
+  Cesar or leave a clear placeholder.
+- The resume prints to two A4 pages with TrueType fonts.
 
-## Using IDENTITY.md
+## Defaults (taste; Cesar can override)
 
-- Read it before writing or reviewing anything in `content/` or the home copy
-  in `config.toml`.
-- Use it to choose what to emphasise, which experiences deserve a note, and
-  the tone: practical, specific, unshowy.
-- Don't quote it or paraphrase its self-descriptions onto the site; show the
-  traits through concrete stories and results instead.
-- Never publish its "Growth edges" or "Direction" sections.
-- Flag content that pulls against it (for example, framing that reduces him
-  to delivery or productivity alone) instead of silently rewriting it.
+- Content in `content/site/` and the notes is Cesar's voice: practical,
+  specific, unshowy. Show traits through stories, not adjectives. The
+  existing notes and `content/site/` are the tone reference.
+- The thesis is organisational change (creating is cheap, attention is the
+  constraint), not AI; don't position Cesar as an AI specialist.
+- The home page carries no numbers or achievements; those live in the
+  resume.
+- Notes can be about anything Cesar has worked out and can be one
+  paragraph. Don't push a short note toward an essay or toward the thesis.
+- If something pulls against these, mention it rather than silently
+  rewriting it.
 
-## The thesis
+## Checks (by what changed)
 
-- The site argues one idea: creating is cheap, shipping is limited by human
-  attention. A backlog that has only moved into a review queue is no gain;
-  to deliver, organisations must optimise for attention. See README "What
-  the site is".
-- Frame it as organisational change. AI is the background cause, not the
-  subject: say "creating", not "generating", and don't lead with AI. Never
-  position Cesar as an AI specialist or tool advocate.
-- Everything in `content/site/` and the notes is Cesar's voice. Agent drafts
-  are starting points and are marked as such (HTML comments, not rendered).
-
-## Writing content
-
-- Facts come from `content/resume/`. If a longer story needs detail the
-  resume does not have (why a call was made, pushback, what changed), ask
-  Cesar; don't invent it. Leave a clear placeholder instead.
-- If a number changes, change it in `content/resume/`. Published notes keep
-  the number they were written with.
-- Notes can be long or short. Keep the bar to publish low: a short note
-  needs only `title` and `date`; don't push it toward an essay.
-
-## Checks
-
-- Run `python build.py` after changes (`--drafts` to include draft notes).
-- Print `/resume/` and confirm it still fits two A4 pages with TrueType fonts
-  (`pdfinfo`, `pdffonts`).
-- Check the home page at desktop and mobile widths.
+- Anything: `python build.py` (`--drafts` to include draft notes).
+- Templates or CSS: also look at the affected pages at desktop and mobile
+  widths.
+- Resume content, `resume.css`, `resume.html` or fonts: also print `/resume/`
+  and check `pdfinfo` (2 pages) and `pdffonts`.
