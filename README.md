@@ -85,7 +85,8 @@ generated and git-ignored.
 | `/notes/` | `notes.html` | All notes, newest first |
 | `/notes/<slug>/` | `note.html` | One note, a reply-by-email line and "Keep reading" (two related notes: shared tags first, then nearest in date) |
 | `/notes/feed.xml` | (build.py) | Atom feed |
-| `/llms.txt` | (build.py) | Plain Markdown resume plus notes list |
+| `/llms.txt` | (build.py) | Index for LLM agents ([llmstxt.org](https://llmstxt.org)): the thesis, then links to the Markdown copies, thesis note first |
+| `/index.md`, `/resume/index.md`, `/notes/index.md`, `/notes/<slug>/index.md` | (build.py) | Markdown copy of each page, from the same content. Each HTML page links its copy (`rel="alternate"`) and `llms.txt` (`rel="describedby"`) |
 | `/sitemap.xml` | (build.py) | |
 
 ## Project layout

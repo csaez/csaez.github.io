@@ -5,7 +5,9 @@ Pages:
   /              home (templates/home.html)
   /resume/       printable resume, the source for the PDF (templates/resume.html)
   /notes/        notes index, plus /notes/<slug>/ and /notes/feed.xml
-  /llms.txt      plain Markdown resume and notes list for LLM crawlers
+  /llms.txt      index for LLM agents (llmstxt.org), linking to Markdown copies
+                 of each page: /index.md, /resume/index.md, /notes/index.md
+                 and /notes/<slug>/index.md
   /sitemap.xml
 
 Run with --drafts to include notes whose status is "draft".
@@ -46,6 +48,7 @@ class Note(NamedTuple):
     summary: str
     tags: list[str]
     draft: bool
+    body: str
     html: str
     words: int
     toc: list[tuple[str, str]]
@@ -190,25 +193,32 @@ def short_dates(dates: str) -> str:
     return years.replace("Present", "now")
 
 
-def role_lead(body_html: str) -> str:
-    """The bold lead of a role's first bullet, as a sentence."""
-    lead = re.search(r"<li><strong>(.*?)</strong>", body_html, re.S)
-    text = lead.group(1).strip().rstrip(";:,") if lead else ""
+def role_lead(body: str) -> str:
+    """The bold lead of a role's first bullet (Markdown), as a sentence."""
+    lead = re.search(r"^- \*\*(.*?)\*\*", body, re.S | re.M)
+    text = " ".join(lead.group(1).split()).rstrip(";:,") if lead else ""
     return text if not text or text.endswith(".") else text + "."
 
 
-def build_timeline() -> list[tuple[str, list[dict]]]:
+def md_inline(text: str) -> str:
+    return unwrap(md(text))
+
+
+def build_timeline(
+    render: Callable[[str], str] = md_inline,
+) -> list[tuple[str, list[dict]]]:
     """Roles grouped by company, each with a one-line summary.
 
     Summaries come from content/site/timeline.md: ``##`` job title, an
     optional ``###`` company when the title alone is ambiguous, then one line.
     A role without one falls back to its first bullet's lead, so a new job
-    shows up without touching site copy.
+    shows up without touching site copy. ``render`` turns a summary's
+    Markdown into the output format.
     """
-    roles = parse_entries(read("experience"))
+    roles = parse_entries(read("experience"), render=str)
     summaries = {
-        (e.title, e.details[0] if e.details else None): unwrap(e.body)
-        for e in parse_entries(read_site("timeline"))
+        (e.title, e.details[0] if e.details else None): e.body
+        for e in parse_entries(read_site("timeline"), render=str)
     }
     known = {(e.details[0], org) for e in roles for org in (e.title, None)}
     for key in summaries.keys() - known:
@@ -224,7 +234,7 @@ def build_timeline() -> list[tuple[str, list[dict]]]:
                     "title": re.sub(r"\s*\(.*?\)", "", title),
                     "dates": short_dates(dates),
                     "current": dates.endswith("Present"),
-                    "summary": summary or role_lead(e.body),
+                    "summary": render(summary or role_lead(e.body)),
                 }
             )
         groups.append((org, rows))
@@ -268,6 +278,7 @@ def parse_note(path: Path) -> Note:
         summary=meta.get("summary") or first_sentences(body),
         tags=meta.get("tags", []),
         draft=status == "draft",
+        body=body.strip(),
         html=html,
         words=words,
         toc=sections if long_note else [],
@@ -322,34 +333,134 @@ def build_feed(site: dict, notes: list[Note]) -> str:
 # Other outputs -------------------------------------------------------------
 
 
-def build_llms(site: dict, names: list[str], notes: list[Note]) -> str:
-    """Plain Markdown version of the resume for LLM crawlers (llms.txt)."""
-    out = [f"# {site['name']}", "", f"> {site['headline']}", ""]
-    out += [read("intro").strip(), ""]
-    contact = [c for c in site["contact"] if isinstance(c, str)]
-    out += [f"- Website: {site['url']}", "- Contact: " + ", ".join(contact)]
-    out += [
-        f"- {k['label']}: {k['url']}" for k in site["links"] if not k.get("print_only")
+# Markdown copies of the pages, for LLM agents (llmstxt.org). Site-relative
+# paths, resolved against the URL each file is served from.
+
+
+def join(blocks: list[str]) -> str:
+    return "\n\n".join(b.strip() for b in blocks if b.strip()) + "\n"
+
+
+def bullets(items: list[str]) -> str:
+    return "\n".join(f"- {i}" for i in items)
+
+
+def note_line(n: Note, prefix: str = "") -> str:
+    return f"[{n.title}]({prefix}{n.slug}/index.md) ({n.date.isoformat()}): {n.summary}"
+
+
+def web_links(site: dict) -> list[str]:
+    links = [f"[Email](mailto:{site['email']})"]
+    links += [
+        f"[{k['label']}]({k['url']})" for k in site["links"] if not k.get("print_only")
     ]
-    out += [f"- Resume: {site['url']}/resume/", ""]
+    return links
+
+
+def home_md(site: dict, notes: list[Note]) -> str:
+    """The home page as Markdown, in the same order."""
+    home = site["home"]
+    thesis = next((n for n in notes if n.slug == home.get("thesis_note")), None)
+    out = [
+        f"# {site['name']}",
+        f"> {home['description']}",
+        " / ".join(home["kicker"]),
+        home.get("byline", ""),
+        read_site("thesis"),
+    ]
+    if thesis:
+        start = f"Start here: [{thesis.title}](notes/{thesis.slug}/index.md)"
+        out.append(f"{start}. {home.get('thesis_teaser', thesis.summary)}")
+    out += ["## Notes", home.get("notes_intro", "")]
+    out.append(bullets([note_line(n, "notes/") for n in notes if n != thesis]))
+    out += ["## About", read_site("about"), "### Where I've worked"]
+    for org, rows in build_timeline(render=str):
+        out += [f"#### {org}"]
+        out.append(
+            bullets([f"{r['dates']}: **{r['title']}.** {r['summary']}" for r in rows])
+        )
+    out.append("Full resume: [resume/index.md](resume/index.md)")
+    recs = parse_entries(read("recommendations"), render=str)
+    if recs:
+        out.append("## In others' words")
+        for q in recs:
+            who = ", ".join([q.title, *q.details[:1]])
+            rel = f" ({q.details[1]})" if len(q.details) > 1 else ""
+            out += ["> " + " ".join(q.body.split()), f"-- {who}{rel}"]
+    out += ["## Say hello", read_site("contact"), bullets(web_links(site))]
+    return join(out)
+
+
+def resume_md(site: dict, names: list[str]) -> str:
+    contact = [c for c in site["contact"] if isinstance(c, str) and c != site["email"]]
+    out = [
+        f"# {site['name']}",
+        f"> {site['headline']}",
+        bullets(contact + web_links(site)),
+        read("intro"),
+    ]
     for name in names:
         text = read(name)
         if name in LIST_SECTIONS:
-            out += [f"## {LIST_SECTIONS[name]}", "", text.strip(), ""]
-        else:
-            out += [f"## {ENTRY_SECTIONS[name]}", ""]
-            for e in parse_entries(text, render=str):
-                out += [f"### {e.title}"]
-                if e.details:
-                    out += ["", "**" + " | ".join(e.details) + "**"]
-                out += ["", e.body, ""]
-    if notes:
-        out += ["## Notes", ""]
-        out += [
-            f"- [{n.title}]({site['url']}/notes/{n.slug}/) ({n.date.isoformat()}): {n.summary}"
-            for n in notes
-        ]
-    return "\n".join(out).rstrip() + "\n"
+            out += [f"## {LIST_SECTIONS[name]}", text]
+            continue
+        out.append(f"## {ENTRY_SECTIONS[name]}")
+        for e in parse_entries(text, render=str):
+            out.append(f"### {e.title}")
+            if e.details:
+                out.append("**" + " | ".join(e.details) + "**")
+            out.append(e.body)
+    return join(out)
+
+
+def notes_md(site: dict, notes: list[Note]) -> str:
+    out = ["# Notes", f"> {site['home']['masthead']}, by {site['name']}."]
+    out.append(bullets([note_line(n) for n in notes]))
+    return join(out)
+
+
+def note_md(site: dict, n: Note) -> str:
+    byline = f"By {site['name']}, {n.date.isoformat()}."
+    if n.tags:
+        byline += " Tags: " + ", ".join(n.tags) + "."
+    # Links between notes point at the Markdown copies, so agents stay in Markdown.
+    body = re.sub(r"\]\((/notes/[\w-]+/)\)", r"](\1index.md)", n.body)
+    return join([f"# {n.title}", f"> {n.summary}", byline, body])
+
+
+def build_llms(site: dict, notes: list[Note]) -> str:
+    """The llms.txt index: who this is, then links to the Markdown pages."""
+    home = site["home"]
+    thesis = next((n for n in notes if n.slug == home.get("thesis_note")), None)
+    ordered = ([thesis] if thesis else []) + [n for n in notes if n != thesis]
+    out = [
+        f"# {site['name']}",
+        f"> {home['description']}",
+        f"Base URL: {site['url']}/",
+        read_site("thesis"),
+        "Notes are dated and say what was true when written; the resume is "
+        "the current source for roles, dates and figures.",
+        "## Notes",
+        home.get("notes_intro", ""),
+        bullets(
+            [
+                ("Start here: " if n == thesis else "") + note_line(n, "notes/")
+                for n in ordered
+            ]
+        ),
+        "## About",
+        bullets(
+            [
+                "[Home page](index.md): the thesis, about, a timeline of roles, "
+                "recommendations and contact",
+                f"[Resume](resume/index.md): {site['headline']}",
+            ]
+        ),
+        "## Contact",
+        read_site("contact"),
+        bullets(web_links(site) + ["[Atom feed of the notes](notes/feed.xml)"]),
+    ]
+    return join(out)
 
 
 def build_sitemap(site: dict, paths: list[str]) -> str:
@@ -422,7 +533,12 @@ def main() -> None:
         )
     paths = ["/", "/resume/", "/notes/"]
     paths += [f"/notes/{n.slug}/" for n in notes if not n.draft]
-    write("llms.txt", build_llms(site, resume_sections, notes))
+    write("llms.txt", build_llms(site, notes))
+    write("index.md", home_md(site, notes))
+    write("resume/index.md", resume_md(site, resume_sections))
+    write("notes/index.md", notes_md(site, notes))
+    for n in notes:
+        write(f"notes/{n.slug}/index.md", note_md(site, n))
     write("sitemap.xml", build_sitemap(site, paths))
     print(f"built {OUT} ({len(notes)} notes{', drafts included' if drafts else ''})")
 

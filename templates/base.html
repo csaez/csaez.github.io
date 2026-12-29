@@ -25,7 +25,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="{{ root }}favicon.png">
   <link rel="apple-touch-icon" href="{{ root }}apple-touch-icon.png">
   <link rel="alternate" type="application/atom+xml" href="{{ root }}notes/feed.xml" title="{{ site.name }} - Notes">
-  <link rel="alternate" type="text/markdown" href="{{ root }}llms.txt" title="llms.txt">
+  {#- Markdown copy of this page and the llms.txt that covers it (llmstxt.org). #}
+  <link rel="alternate" type="text/markdown" href="{{ site.url }}{{ self.canonical() }}index.md">
+  <link rel="describedby" href="{{ site.url }}/llms.txt">
   <meta name="theme-color" content="#1e2030">
 </head>
 <body>
