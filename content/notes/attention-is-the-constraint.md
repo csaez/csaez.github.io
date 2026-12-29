@@ -71,7 +71,7 @@ stood.
 
 So I built it, with AI, in an afternoon: a static site regenerated every
 night that answers one question, what broke last night, with each failure
-listed once and a short Slack message pointing to the details. Four other
+listed once and a short chat message pointing to the details. Four other
 products asked to join. Even so, it took more than a month of lobbying,
 and finally escalation, for engineering experience to spend about an hour
 moving it into their space. It's now how every team deals with the
