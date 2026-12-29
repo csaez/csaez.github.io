@@ -11,10 +11,10 @@
   studios.** Shipped Katana 8.5 and 9.0 plus regular maintenance releases, and
   absorbed a restructure that doubled my scope without missing a release.
   Promoted an engineer to senior.
-- **Improved delivery predictability in both teams:** brought typical
-  code-review turnaround under two days with a review-tagging system, and made
-  feature reviews happen every sprint with async video demos instead of
-  meetings.
+- **Improved delivery predictability in both teams:** halved median
+  code-review time to ~1 day while review volume rose 2.5x, with review
+  guidelines later adopted by all Katana teams; made feature reviews happen
+  every sprint with async video demos instead of meetings.
 - **Raised tickets refined per session 3-4x with a Feature Facilitator
   role,** adopted voluntarily by the other two Katana teams: a rotating
   engineer who prepares upcoming work with product and architecture one sprint

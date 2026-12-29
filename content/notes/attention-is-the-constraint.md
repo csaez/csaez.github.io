@@ -28,10 +28,10 @@ people juggle more half-finished things, and delivery slows down.
 
 ## Faster review isn't enough
 
-The obvious answer is to review faster. I've done it: we made the
-severity of every review comment explicit,
-and typical turnaround dropped to under two days. I'd do it again, but it
-made the process cheaper without questioning it. Anything that needs a
+The obvious answer is to review faster. I've done it: we [made the
+severity of every review comment explicit](/notes/make-severity-explicit/), and median review time halved
+to about a day while volume rose 2.5x. I'd do it again, but it made the
+process cheaper without questioning it. Anything that needs a
 person for every item runs at human speed, and people are bad at checking
 work that is usually right, day after day. Attention drifts and approval
 becomes a habit.
