@@ -80,7 +80,7 @@ generated and git-ignored.
 
 | URL | Template | Notes |
 | --- | --- | --- |
-| `/` | `home.html` | Headline, thesis and a "Start here" link to the thesis note, Notes (without the thesis note), About (with timeline), Recommendations, Contact |
+| `/` | `home.html` | Headline, byline, thesis and a "Start here" link to the thesis note, Notes (without the thesis note), About (with timeline), Recommendations, Contact |
 | `/resume/` | `resume.html` | The printable resume and PDF source. On screen it is a site page (masthead, footer, site type); in print only `resume.css` applies |
 | `/notes/` | `notes.html` | All notes, newest first |
 | `/notes/<slug>/` | `note.html` | One note, a reply-by-email line and "Keep reading" (two related notes: shared tags first, then nearest in date) |
@@ -187,8 +187,9 @@ home page links to it under the thesis (`home.thesis_note` in
   keeps an item off the screen (e.g. phone number)
 - `[home]` - `title`, `description` (site meta description), `tagline`
   (Markdown; `*...*` sets the accent italic), `kicker`, `masthead`,
-  `lead_quote`, `thesis_note`, `thesis_teaser` (hook line under the
-  thesis note title)
+  `byline` (one line above the thesis: who is talking), `notes_intro` (one
+  line under the home Notes heading), `lead_quote`, `thesis_note`,
+  `thesis_teaser` (hook line under the thesis note title)
 - `[resume]` - `title`, `sections` (order and visibility on `/resume/`; any
   of `impact`, `skills`, `experience`, `education`)
 - `[[links]]` - `label`, `url`, plus optional `in_header` (also put the URL in

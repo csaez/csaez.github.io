@@ -118,6 +118,7 @@ a { color: inherit; text-decoration: none; }
 .hero-sub { margin-top: clamp(2rem, 4.5vw, 3.5rem); padding-top: clamp(1.5rem, 3vw, 2.25rem); border-top: 1px solid var(--rule); }
 .hero .kicker .accent { color: var(--accent); }
 /* The thesis: the site's argument, set as a journal standfirst. */
+.hero-byline { margin-bottom: 1.25rem; font-size: 1.12rem; line-height: 1.5; font-style: italic; color: var(--muted); }
 .standfirst p { font-size: 1.4rem; line-height: 1.48; color: var(--ink); }
 .standfirst p + p { margin-top: 0.75em; }
 .standfirst em { font-style: italic; color: var(--accent); }
@@ -139,6 +140,7 @@ a { color: inherit; text-decoration: none; }
   display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem 2rem;
   padding-bottom: 1rem; border-bottom: 1px solid var(--rule); margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
 }
+.section-intro { margin-bottom: clamp(1.25rem, 2.5vw, 2rem); font-size: 1.12rem; line-height: 1.55; font-style: italic; color: var(--muted); }
 .section-head h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2.6rem, 6vw, 5rem); line-height: 0.9; letter-spacing: -0.015em; color: var(--ink); }
 
 /* Margin-and-column rows (notes list, timeline): the date or year sits on
@@ -157,7 +159,8 @@ a { color: inherit; text-decoration: none; }
 /* About and timeline: a light career index; detail is on /resume/. */
 .about p { font-size: 1.12rem; line-height: 1.6; }
 .about p + p { margin-top: 0.8em; }
-.timeline { margin-top: 2.75rem; }
+.timeline-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 3rem 0 0.75rem var(--indent); }
+.timeline-head h3 { font-weight: 400; }
 .timeline > li { padding: 1.2rem 0; border-top: 1px solid var(--hair); }
 .timeline > li:last-child { border-bottom: 1px solid var(--hair); }
 .timeline .org { margin: 0 0 0.6rem var(--indent); font-family: var(--display); font-weight: 400; font-size: 1.5rem; line-height: 1.15; color: var(--ink); }

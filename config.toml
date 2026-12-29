@@ -21,6 +21,10 @@ description = "Notes by Cesar Saez, an engineering leader in London, on why ship
 tagline = "Making room for *better engineering.*"
 kicker = ["Engineering leader", "London", "20+ years in software"]
 masthead = "Notes on engineering, delivery and leadership"
+# DRAFT by the agent: one line above the thesis saying who is talking.
+byline = "Hi, I'm Cesar. I lead engineering teams, and write notes on how they work."
+# DRAFT by the agent: one line under the Notes heading on the home page.
+notes_intro = "Where I think things through, mostly about where teams spend their attention."
 # Recommendation (by ## name in recommendations.md) set large; the rest follow small.
 lead_quote = "Josh Murtack"
 # Note (by slug) linked under the thesis once it is published.

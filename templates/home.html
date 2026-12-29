@@ -7,6 +7,7 @@
     <p class="kicker">{% for k in site.home.kicker %}{% if loop.first %}<span class="accent">{{ k }}</span>{% else %} &nbsp;/&nbsp; {{ k }}{% endif %}{% endfor %}</p>
     <h1>{{ site.home.tagline | md | unwrap | replace("<em>", "<i>") | replace("</em>", "</i>") | safe }}</h1>
     <div class="hero-sub col-text">
+      {% if site.home.byline %}<p class="hero-byline">{{ site.home.byline | md | unwrap | safe }}</p>{% endif %}
       <div class="standfirst">{{ thesis | safe }}</div>
       {% if thesis_note %}
       <a class="lead-note" href="notes/{{ thesis_note.slug }}/">
@@ -24,15 +25,19 @@
       <h2 id="h-notes">Notes</h2>
       <p class="kicker">{% if notes %}<a class="link" href="notes/">All {{ notes | length }} notes</a> &nbsp;/&nbsp; {% endif %}<a class="link" href="notes/feed.xml">Feed</a></p>
     </header>
+    {% if site.home.notes_intro %}<p class="section-intro col-text">{{ site.home.notes_intro | md | unwrap | safe }}</p>{% endif %}
     {% if more %}{{ note_list(more[:6], "notes/") }}{% else %}<p class="empty col-text">More notes are on the way. Follow the <a class="link" href="notes/feed.xml">feed</a> to hear about them.</p>{% endif %}
   </section>
 
   <section class="section" id="about" aria-labelledby="h-about">
     <header class="section-head">
       <h2 id="h-about">About</h2>
-      <p class="kicker"><a class="link" href="resume/">Full resume / PDF</a></p>
     </header>
     <div class="about col-text">{{ about | safe }}</div>
+    <div class="timeline-head">
+      <h3 class="kicker">Where I've worked</h3>
+      <p class="kicker"><a class="link" href="resume/">Full resume / PDF</a></p>
+    </div>
     <ol class="timeline">
       {% for org, rows in timeline %}
       <li>

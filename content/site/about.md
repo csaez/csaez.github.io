@@ -3,15 +3,12 @@
      only site copy that should need editing when your job changes; keep
      numbers and achievements on the resume. -->
 
-Hi, I'm Cesar. I live in London with my family, and I'm originally from
-Chile.
-
 I started out as a technical artist, and fairly early on was supervising a
 rigging department on an animated feature. I soon found I enjoyed making the
 tools more than using them, so I moved into software engineering. Over time I
 realised what I'm really after is solving problems, and the hardest, most
-interesting ones are organisations, teams and people. That's my work now:
-leading engineering teams.
+interesting ones are organisations, teams and people. That's where my work is
+now.
 
-These notes are where I think things through, mostly about where teams spend
-their attention. Thanks for stopping by.
+I'm originally from Chile, spent a few years each in Argentina, Spain and
+Australia, and now live in the UK with my family.
