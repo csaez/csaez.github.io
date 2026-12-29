@@ -7,7 +7,7 @@ relevant to the change.
 ## Hard rules
 
 - Facts and numbers come from `content/resume/`. If one changes, change it
-  there; published notes keep what they said on their date.
+  there.
 - Don't invent story details (why a call was made, pushback, outcomes). Ask
   Cesar or leave a clear placeholder.
 - The resume prints to two A4 pages with TrueType fonts.

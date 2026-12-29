@@ -12,8 +12,9 @@ told it had been that way for as long as Katana had existed, and to try
 snippets in the Python editor embedded in Katana, which does have
 autocomplete.
 
-Katana is a large commercial application, C++ and Python, with dozens of
-modules calling into each other. The questions you ask most often while
+Katana is Foundry's lighting software for film and animation: a large
+commercial application, C++ and Python, with dozens of modules calling
+into each other. The questions you ask most often while
 working in it are basic: where is this defined, what type is this
 variable, what does this class expect? No editor could answer them.
 People grepped the repository, matched strings, and read through the

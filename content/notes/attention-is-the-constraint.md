@@ -14,8 +14,9 @@ hasn't changed is everything after it. Whatever gets made still has to be
 read, judged and owned by someone, and every proposal still needs someone
 to decide. Nobody's attention has grown to match the output.
 
-I saw it first in my own teams. At Foundry I lead two engineering teams on
-a large, long-lived desktop application. Every merge request goes through
+I saw it first in my own teams. At Foundry, which makes software for film
+and visual effects, I lead two engineering teams on a large, long-lived
+desktop application. Every merge request goes through
 strict peer review and is then validated by QA. As creating got faster,
 both queues piled up, and engineers spent more of their time reviewing
 than solving problems. Work moved through the in-progress stage faster,

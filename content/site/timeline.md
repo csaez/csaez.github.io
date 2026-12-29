@@ -4,23 +4,27 @@
      No numbers: they date, and they live on the resume. A role left out here
      falls back to the bold lead of its first resume bullet. -->
 
+## Engineering Manager, Modeling & Rendering
+
+Leading the team behind nTop's modelling and rendering core, as engineering design software moves toward AI-generated models.
+
 ## Engineering Manager, Katana (Lead Software Engineer)
 
-Leading two of Katana's scrum teams, on rendering and native OpenUSD, and shaping how the wider product, and Foundry, work.
+Led two teams on Katana, Foundry's lighting software for film and animation, and shaped how the wider product, and Foundry, worked.
 
 ## Engineering Manager, AI Research (Lead Software Engineer)
 
-The group's first engineering leader: taking machine-learning research into production in Nuke, and growing the people who would lead it next.
+The group's first engineering leader: taking machine-learning research into production in Nuke, Foundry's visual effects compositing software, and growing the people who would lead it next.
 
 ## Senior Software Engineer, Real-Time Research
 
-Most senior engineer on Nuke Stage while its direction was still open, and prototyped Nuke's 3D system on OpenUSD.
+Most senior engineer on Nuke Stage, for filming against LED walls, while its direction was still open, and prototyped Nuke's 3D system on OpenUSD, Pixar's open 3D scene standard.
 
 ## Software Engineer, R&D
 
 ### DNEG, London
 
-Built the asset-resolution layer of DNEG's OpenUSD platform and pipeline tools for feature films.
+At a large visual effects studio: built the asset-resolution layer of its OpenUSD platform, and pipeline tools for feature films.
 
 ## Software Engineer, R&D
 

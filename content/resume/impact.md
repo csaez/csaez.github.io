@@ -8,5 +8,5 @@
   teams, and a company-wide guideline for AI-generated code.
 - **Leadership development:** grew two engineers into the engineering managers
   who succeeded me, promoted two to senior, and coached two peer managers. At
-  the CTO's request, I mentor a senior engineer in another product toward
+  the CTO's request, I mentored a senior engineer in another product toward
   management.

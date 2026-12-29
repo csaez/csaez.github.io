@@ -59,8 +59,8 @@ not adjectives.
 
 The resume stays the compact source of truth. Longer write-ups on the site
 expand resume bullets; they never replace them, and the resume never depends
-on them. If a fact changes, change it in `content/resume/`; published notes
-keep the facts they were written with.
+on them. If a fact changes, change it in `content/resume/`. Published notes
+can be edited too.
 
 ## Quick start
 

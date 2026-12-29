@@ -5,7 +5,8 @@ summary = "A meeting charges everyone's attention for everything in it. One of o
 tags = ["engineering", "meetings"]
 +++
 
-Two meetings in my teams at Foundry were failing in opposite ways.
+Two meetings in my teams on Katana, Foundry's lighting software for film
+and animation, were failing in opposite ways.
 Refinement happened every week and got little done. Feature reviews
 were worth having and barely happened at all. The fixes looked
 different, but they came from the same idea.

@@ -5,7 +5,8 @@ summary = "A review comment says what the reviewer noticed but not how much it m
 tags = ["engineering", "code-review"]
 +++
 
-Code reviews in my teams at Foundry used to sit for days: a median of just
+Code reviews in my teams on Katana, Foundry's lighting software for film
+and animation, used to sit for days: a median of just
 over two days per ticket. Nobody was being lazy, and the code wasn't hard
 to read. The time went into rounds. A reviewer left a dozen comments, the
 author pushed back on some and addressed the rest, the reviewer came back

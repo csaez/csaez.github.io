@@ -1,14 +1,25 @@
 # Experience
 
+## nTop, Remote (UK)
+
+### Engineering Manager, Modeling & Rendering
+
+### Feb 2027 - Present
+
+- **Lead the Modeling & Rendering team at nTop, parametric design software
+  for complex engineered parts,** owning implicit
+  modelling, rendering and GPU acceleration, and integration with AI model
+  generation.
+
 ## Foundry, London
 
 ### Engineering Manager, Katana (Lead Software Engineer)
 
-### Jul 2025 - Present
+### Jul 2025 - Jan 2027
 
-- **Lead two engineering teams (~13 people across engineering, QA and
-  product) on Katana, a large C++/Python 3D application used by major film
-  studios.** Shipped Katana 8.5 and 9.0 plus regular maintenance releases, and
+- **Led two engineering teams (~13 people across engineering, QA and
+  product) on Katana, Foundry's lighting software for film and animation, a
+  large C++/Python application used by major studios.** Shipped Katana 8.5 and 9.0 plus regular maintenance releases, and
   absorbed a restructure that doubled my scope without missing a release.
   Promoted an engineer to senior.
 - **Improved delivery predictability in both teams:** halved median
@@ -24,9 +35,9 @@
   agents. Wrote the
   agent-ready SDK strategy, validated it with major studios, and saw its
   objectives adopted by a director-led AI initiative.
-- **Drive AI-native engineering beyond my teams:** originated Foundry's
-  guideline for labelling AI-generated code, and co-lead an organisation-wide
-  AI software factory initiative with two peer leaders, now running
+- **Drove AI-native engineering beyond my teams:** originated Foundry's
+  guideline for labelling AI-generated code, and co-led an organisation-wide
+  AI software factory initiative with two peer leaders through to running
   experiments.
 - **Removed long-standing productivity bottlenecks across the product:**
   compiler caching (local builds ~20 min to ~2 min); zero-setup Python IDE and
@@ -49,7 +60,8 @@
   (~9 people) as demand grew** and established ways of working later adopted
   by four teams.
 - **Shipped production machine-learning features across six feature releases
-  of Nuke** (14.0 to 16.0), the industry-standard compositing software,
+  of Nuke** (14.0 to 16.0), the industry-standard software for compositing
+  visual effects into film shots,
   including major expansions of its trainable ML tools and model inference.
 - **Grew two senior engineers into the engineering managers who succeeded me
   in leading the group,** one through a year of coaching, one by
@@ -62,8 +74,8 @@
 
 ### Sep 2020 - Jul 2022
 
-- **Most senior engineer on Nuke Stage, a real-time virtual-production
-  product, while its direction was still open:** prototyped GPU kernels,
+- **Most senior engineer on Nuke Stage, real-time software for filming
+  against LED walls (virtual production), while its direction was still open:** prototyped GPU kernels,
   application architecture, camera tracking and networking. The shipping
   product built on this work is now used on live film productions.
 - **Built the prototype of Nuke's 3D system on OpenUSD** (Pixar's open 3D scene
@@ -76,7 +88,7 @@
 
 ### Aug 2019 - Sep 2020
 
-- **Designed and built the asset-resolution layer of the studio's OpenUSD
+- **Designed and built the asset-resolution layer of the visual effects studio's OpenUSD
   platform,** which locates and loads assets across productions.
 - **Built pipeline tools used on *Tenet*, *No Time to Die*, and *Fast &
   Furious 9*.**
@@ -88,7 +100,8 @@
 ### Feb 2016 - Aug 2019
 
 - **Created an in-house authoring framework that changed how the entire
-  character-rigging team worked,** used on *Captain Marvel*, *The LEGO Movie
+  character-rigging team worked,** the people who build the controls
+  animators pose characters with, used on *Captain Marvel*, *The LEGO Movie
   2*, and the *Peter Rabbit* series.
 - **Contributed to one of the first adoptions of OpenUSD at feature-film scale
   outside Pixar,** solving source-of-truth sync in a pipeline mid-migration and
@@ -100,5 +113,5 @@
 
 ### 2005 - 2016
 
-- **Rigging Supervisor at Kandor Graphics,** leading the character-rigging
+- **Rigging Supervisor at Kandor Graphics,** an animation studio, leading the character-rigging
   team through a feature film; Senior Character TD on a decade of released productions.
