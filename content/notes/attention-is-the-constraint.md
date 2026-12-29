@@ -1,6 +1,6 @@
 +++
 title = "Attention is the constraint"
-date = 2026-12-28
+date = 2026-11-30
 summary = "Creating is cheap. Shipping and deciding still run through people's attention, and if the backlog has only moved into a review queue, nothing has been gained."
 tags = ["engineering", "delivery", "organisations"]
 +++

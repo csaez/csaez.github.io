@@ -1,6 +1,6 @@
 +++
 title = "Prepare before the room"
-date = 2026-12-30
+date = 2026-12-07
 summary = "A meeting charges everyone's attention for everything in it. One of ours was doing too much and the other was too expensive to happen, and the fix for both was to keep in the room only what needs everyone."
 tags = ["engineering", "meetings"]
 +++

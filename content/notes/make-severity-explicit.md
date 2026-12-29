@@ -1,6 +1,6 @@
 +++
 title = "Make severity explicit"
-date = 2026-12-29
+date = 2026-11-23
 summary = "A review comment says what the reviewer noticed but not how much it matters, so every comment reads as critical. One word up front halved our review time."
 tags = ["engineering", "code-review"]
 +++
@@ -96,7 +96,7 @@ word per comment.
 
 It made each review cheaper. It didn't ask whether every change needs a
 person reading it line by line, and as creating gets cheaper that is the
-bigger question. I wrote about it in
+bigger question, and the subject of
 [Attention is the constraint](/notes/attention-is-the-constraint/).
 
 Explicit severity is still the first thing I'd set up in a new team.
