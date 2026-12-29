@@ -1,6 +1,5 @@
-<!-- DRAFT wording by the agent, to be rewritten by Cesar. Shown as the home
-     page standfirst, a teaser for the thesis note. Keep it to two short
-     paragraphs. -->
+<!-- Shown as the home page standfirst, a teaser for the thesis note. Keep
+     it to two short paragraphs. -->
 
 Creating code, prototypes and proposals is cheap now. Shipping and
 deciding aren't. Everything we create still has to be read, judged and

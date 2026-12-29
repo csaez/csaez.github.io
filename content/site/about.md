@@ -1,7 +1,6 @@
-<!-- DRAFT by the agent from Cesar's notes, to be rewritten by Cesar. The
-     "about" block on the home page: who you are now, kept brief. This is the
-     only site copy that should need editing when your job changes; keep
-     numbers and achievements on the resume. -->
+<!-- The "about" block on the home page: who you are now, kept brief. This
+     is the only site copy that should need editing when your job changes;
+     keep numbers and achievements on the resume. -->
 
 I started out as a technical artist, and fairly early on was supervising a
 rigging department on an animated feature. I soon found I enjoyed making the

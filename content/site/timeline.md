@@ -1,5 +1,4 @@
-<!-- DRAFT summaries by the agent, from resume wording; rewrite in your voice.
-     One "##" per role, matching the job title in content/resume/experience.md
+<!-- One "##" per role, matching the job title in content/resume/experience.md
      exactly, plus "### Company" (the resume's "##" line) when the title is
      used at more than one company, then one line: what the role was about, not what it achieved.
      No numbers: they date, and they live on the resume. A role left out here
