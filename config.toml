@@ -17,7 +17,7 @@ contact = [
 [home]
 title = "Cesar Saez - Making room for better engineering"
 # The site's meta description.
-description = "Notes by Cesar Saez, an engineering leader in London, on why shipping now depends on human attention, when creating things is cheap."
+description = "Notes from an engineering leader in London on why shipping now depends on human attention, when creating things is cheap."
 tagline = "Making room for *better engineering.*"
 kicker = ["Engineering leader", "London", "20+ years in software"]
 masthead = "Notes on engineering, delivery and leadership"
@@ -49,6 +49,8 @@ in_header = true
 label = "Mastodon"
 url = "https://hachyderm.io/@cesarsaez"
 rel = "me"
+# Credits link previews on Mastodon to this account.
+fediverse = "@cesarsaez@hachyderm.io"
 
 [[links]]
 label = "LinkedIn"

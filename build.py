@@ -10,6 +10,8 @@ Pages:
                  and /notes/<slug>/index.md
   /sitemap.xml
 
+Every HTML page also gets an og.png beside it: its link preview image (og.py).
+
 Run with --drafts to include notes whose status is "draft".
 """
 
@@ -25,6 +27,8 @@ from xml.sax.saxutils import escape
 
 import markdown
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+import og
 
 ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
@@ -325,6 +329,7 @@ def build_feed(site: dict, notes: list[Note]) -> str:
   <link rel="self" href="{base}/notes/feed.xml"/>
   <id>{base}/notes/</id>
   <updated>{updated}T00:00:00Z</updated>
+  <icon>{site["url"]}/apple-touch-icon.png</icon>
   <author><name>{escape(site["name"])}</name></author>{entries}
 </feed>
 """
@@ -471,6 +476,23 @@ def build_sitemap(site: dict, paths: list[str]) -> str:
 """
 
 
+def write_cards(site: dict, notes: list[Note]) -> None:
+    """Link preview images: each page's headline, with a short folio."""
+    who = ", ".join(site["home"]["kicker"][:2])
+    cards = [
+        ("", site["home"]["tagline"], who),
+        ("resume/", "Resume", who),
+        ("notes/", site["home"]["masthead"], f"{len(notes)} notes"),
+    ]
+    for n in notes:
+        # Same reading time as note.html (Jinja rounds halves up).
+        minutes = max(1, int(n.words / 220 + 0.5))
+        folio = f"{n.date.strftime('%-d %B %Y')} / {minutes} min read"
+        cards.append((f"notes/{n.slug}/", n.title, folio))
+    for path, title, folio in cards:
+        og.card(OUT / path / "og.png", title, folio, site["name"])
+
+
 def write(path: str, text: str) -> None:
     target = OUT / path
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -540,6 +562,7 @@ def main() -> None:
     for n in notes:
         write(f"notes/{n.slug}/index.md", note_md(site, n))
     write("sitemap.xml", build_sitemap(site, paths))
+    write_cards(site, notes)
     print(f"built {OUT} ({len(notes)} notes{', drafts included' if drafts else ''})")
 
 

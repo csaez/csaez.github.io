@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 {% set depth = 1 %}
+{% set og_title = "Notes" %}
 
 {% from "_macros.html" import note_list %}
 
 {% block title %}Notes - {{ site.name }}{% endblock %}
-{% block description %}Notes by {{ site.name }} on engineering organisations, attention, delivery and leadership.{% endblock %}
+{% block description %}Long and short notes on engineering organisations, attention, delivery and leadership.{% endblock %}
 {% block canonical %}/notes/{% endblock %}
 
 {% block main %}

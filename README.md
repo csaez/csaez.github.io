@@ -3,7 +3,8 @@
 Source of [cesarsaez.com](https://www.cesarsaez.com), the personal site of
 Cesar Saez. A small Python script renders Markdown content through Jinja2
 templates into static HTML, hosted on GitHub Pages. No framework, no CSS or
-JS build step, and only two dependencies (Jinja2, Markdown).
+JS build step, and only three dependencies (Jinja2, Markdown, and Pillow for
+the link preview images).
 
 ## What the site is
 
@@ -99,8 +100,9 @@ content/notes/*.md   notes
 templates/           base.html, home.html, notes.html, note.html, resume.html,
                      _masthead.html, _footer.html (shared with the resume),
                      _macros.html (the notes list, shared)
-static/              copied as-is: site.css, resume.css, fonts/, favicon.png
+static/              copied as-is: site.css, resume.css, fonts/, favicons
 build.py             the generator; writes everything to dist/
+og.py                link preview images (og.png per page) and the favicons
 .github/workflows/pages.yml   build and deploy on push to main
 ```
 
@@ -194,8 +196,9 @@ home page links to it under the thesis (`home.thesis_note` in
 - `[resume]` - `title`, `sections` (order and visibility on `/resume/`; any
   of `impact`, `skills`, `experience`, `education`)
 - `[[links]]` - `label`, `url`, plus optional `in_header` (also put the URL in
-  the resume contact line), `print_only` (resume only, not on the site) and
-  `rel`
+  the resume contact line), `print_only` (resume only, not on the site),
+  `rel` and `fediverse` (a Mastodon handle, set as `fediverse:creator` so
+  shared links credit the account)
 
 ## Styling
 
@@ -215,6 +218,36 @@ home page links to it under the thesis (`home.thesis_note` in
   `media="screen"` for the masthead, footer and palette; print depends on
   `resume.css` alone (the same type on white, darker ink). Rules for unused elements were pruned, so check it when adding
   markup.
+
+## Link previews
+
+Every page has Open Graph tags (`templates/_og.html`) and an `og.png`
+beside it, a 1200x630 card drawn by `og.py` in the site's fonts and
+colours, set like a journal page. The head is the mark and the name on a
+hairline rule (the mark as tall as the name's capitals, so they read as one
+nameplate). The page headline is set large in the middle: the tagline,
+"Resume", the notes masthead, or a note's title. The foot mirrors the head:
+a rule and a short muted folio (date and reading time on notes, the note
+count on /notes/, the first two kicker items elsewhere). Feeds show the
+card at about 500px wide, so nothing on it is smaller than the folio. The
+title picks the line count and size that fill the width without a stub
+line (`MIN_REACH`, `MIN_BALANCE` in `og.py`). Cards are generated on every
+build, so nothing to keep in sync.
+
+The mark is two corner brackets framing an orange dot: making room for one
+point of attention. `og.py` draws it for the cards and, when run directly
+(`python og.py`), rewrites the favicons in `static/` so they stay
+identical: `favicon.svg` is the bare mark, its brackets following the
+browser's light or dark scheme (`prefers-color-scheme`); `favicon.png`
+(browsers without SVG favicons, such as Safari) and `apple-touch-icon.png`
+set it on the dark tile, which reads on any background.
+
+The name is already in `og:site_name` and on the card, so `og:title` is the
+bare page title; the resume keeps "Resume - Cesar Saez" since there the
+name is the subject. The card's head names Cesar, since X shows the card with
+no title or description under it. Check a page with a preview debugger (e.g.
+opengraph.xyz, LinkedIn Post Inspector) after deploying; LinkedIn and
+Mastodon cache previews, so re-scrape after changing a card.
 
 ## Print and PDF
 

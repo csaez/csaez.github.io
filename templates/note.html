@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% set depth = 2 %}
+{% set og_title = note.title %}
 {% block title %}{{ note.title }} - {{ site.name }}{% endblock %}
 {% block description %}{{ note.summary }}{% endblock %}
 {% block canonical %}/notes/{{ note.slug }}/{% endblock %}

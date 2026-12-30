@@ -11,13 +11,13 @@
   <meta name="description" content="{% block description %}{{ site.home.description }}{% endblock %}">
   <meta name="author" content="{{ site.name }}">
   <link rel="canonical" href="{{ site.url }}{% block canonical %}/{% endblock %}">
-  <meta property="og:site_name" content="{{ site.name }}">
-  <meta property="og:title" content="{{ self.title() }}">
-  <meta property="og:description" content="{{ self.description() }}">
-  <meta property="og:url" content="{{ site.url }}{{ self.canonical() }}">
-  <meta property="og:locale" content="en_GB">
+  {#- Previews carry the name in og:site_name and on the card image, so
+      og:title is the bare page title. #}
+  {%- set og_url = site.url ~ self.canonical() %}
+  {%- set og_title = og_title | default(site.home.tagline | replace("*", "") | trim(".")) %}
+  {%- set og_description = og_description | default(self.description()) %}
+  {%- include "_og.html" %}
   {% block og %}<meta property="og:type" content="website">{% endblock %}
-  <meta name="twitter:card" content="summary">
   <link rel="preload" href="{{ root }}fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ root }}fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ root }}site.css">

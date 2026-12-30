@@ -13,6 +13,12 @@
   <link rel="stylesheet" href="../resume.css">
   <meta name="theme-color" content="#1e2030">
   <link rel="canonical" href="{{ site.url }}/resume/">
+  {%- set og_url = site.url ~ "/resume/" %}
+  {#- Here the name is the subject: LinkedIn shows only og:title and the domain. #}
+  {%- set og_title = "Resume - " ~ site.name %}
+  {%- set og_description = site.description %}
+  {%- include "_og.html" %}
+  <meta property="og:type" content="website">
   <link rel="alternate" type="text/markdown" href="{{ site.url }}/resume/index.md">
   <link rel="describedby" href="{{ site.url }}/llms.txt">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
