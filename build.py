@@ -99,7 +99,9 @@ def unwrap(html: str) -> str:
 
 
 def read(name: str) -> str:
-    return (CONTENT / "resume" / f"{name}.md").read_text(encoding="utf-8")
+    return strip_comments(
+        (CONTENT / "resume" / f"{name}.md").read_text(encoding="utf-8")
+    )
 
 
 def strip_comments(text: str) -> str:

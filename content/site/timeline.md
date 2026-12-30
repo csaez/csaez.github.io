@@ -4,9 +4,11 @@
      No numbers: they date, and they live on the resume. A role left out here
      falls back to the bold lead of its first resume bullet. -->
 
+<!-- Uncomment along with the role in content/resume/experience.md.
 ## Engineering Manager, Modeling & Rendering
 
 Leading the team behind nTop's modelling and rendering core, as engineering design software moves toward AI-generated models.
+-->
 
 ## Engineering Manager, Katana (Lead Software Engineer)
 

@@ -1,5 +1,6 @@
 # Experience
 
+<!-- Uncomment this role and its entry in content/site/timeline.md once the role starts in February 2027.
 ## nTop, Remote (UK)
 
 ### Engineering Manager, Modeling & Rendering
@@ -10,6 +11,7 @@
   for complex engineered parts,** owning implicit
   modelling, rendering and GPU acceleration, and integration with AI model
   generation.
+-->
 
 ## Foundry, London
 

@@ -128,6 +128,9 @@ Example entry:
 
 Notes:
 
+- HTML comments in resume content are stripped before rendering, including
+  in the published Markdown copies. To hide a role, comment out its full
+  entry and any matching summary in `content/site/timeline.md`.
 - The home timeline shows each role's title (without the parenthetical) and
   years. Its summary comes from `content/site/timeline.md`; a role missing
   there falls back to its first bullet's bold lead.
