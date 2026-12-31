@@ -60,7 +60,7 @@
   <section class="section" id="recommendations" aria-labelledby="h-rec">
     <header class="section-head">
       <h2 id="h-rec">In others' words</h2>
-      <p class="kicker">Recommendations</p>
+      <p class="kicker">{% if site.home.recommendations_url %}<a class="link" href="{{ site.home.recommendations_url }}">All recommendations on LinkedIn</a>{% else %}Recommendations{% endif %}</p>
     </header>
     {% set lead = recommendations | selectattr("title", "equalto", site.home.lead_quote) | first | default(recommendations[0]) %}
     <figure class="quote-lead">

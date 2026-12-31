@@ -413,6 +413,10 @@ def home_md(site: dict, notes: list[Note]) -> str:
             who = ", ".join([q.title, *q.details[:1]])
             rel = f" ({q.details[1]})" if len(q.details) > 1 else ""
             out += ["> " + " ".join(q.body.split()), f"-- {who}{rel}"]
+        if home.get("recommendations_url"):
+            out.append(
+                f"All recommendations on LinkedIn: {home['recommendations_url']}"
+            )
     out += ["## Say hello", read_site("contact"), bullets(web_links(site))]
     return join(out)
 

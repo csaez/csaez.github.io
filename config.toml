@@ -26,7 +26,9 @@ byline = "Hi, I'm Cesar. I lead engineering teams, and write notes on how they w
 # One line under the Notes heading on the home page.
 notes_intro = "Where I think things through, mostly about where teams spend their attention."
 # Recommendation (by ## name in recommendations.md) set large; the rest follow small.
-lead_quote = "Josh Murtack"
+lead_quote = "Lloyd Bishop"
+# Where the full, verifiable list of recommendations lives.
+recommendations_url = "https://www.linkedin.com/in/cesarsaez/details/recommendations/"
 # Note (by slug) linked under the thesis once it is published.
 thesis_note = "attention-is-the-constraint"
 # One-line hook under the thesis note title.

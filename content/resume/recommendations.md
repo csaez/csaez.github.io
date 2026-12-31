@@ -1,5 +1,15 @@
 # Recommendations
 
+## Lloyd Bishop
+
+### Senior Software Engineer at Foundry
+
+### Reported to Cesar, 2026
+
+Cesar is one of the strongest and most influential leaders I have ever had the pleasure of working with. [...]
+He delegates and prioritises work effectively so we meet deadlines without burning out. [...] He is deeply invested
+in his team's growth, stepping in to offer tailored support whenever a developer hits a roadblock.
+
 ## Ricard Miras Bellavista
 
 ### Character TD and Developer at 23lunes
@@ -29,13 +39,3 @@ entry level team members and he did a great job teaching us new ways to produce 
 Cesar has an excellent balance of innovation and productivity. He is always thinking about faster, cleaner and
 reusable ways to achieve things but never forgets that his tools and rigs will be used by people in a real
 production. Furthermore, he likes teamwork and is willing to help colleagues. I am lucky to be working with him.
-
-## JuanMi Vadell
-
-### Senior Animator and Animation Instructor
-
-### Worked with Cesar on a different team, 2012
-
-He was the head of rigging department and he did a great job managing his team and all the animation department
-requirements. [...] he drove a wonderful relationship between both departments (animators and riggers) making much
-easier the job to the animators.
