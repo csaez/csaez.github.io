@@ -26,8 +26,8 @@ it because I had learned the hard way what happens without it.
 Before leading Foundry's AI Research group, I was used to being one of
 the people in the room who could jump into the hardest technical problems
 and help solve them. Leading specialist machine-learning researchers
-broke that habit overnight. I couldn't out-expert them, and trying to
-stay half a step ahead missed the point of why they were on the team.
+broke that habit overnight. I couldn't out-expert them, and that was
+the point of having them on the team.
 
 At first I overcorrected. On a semantic video search project, I gave a
 senior researcher far too much room, and we had very little alignment
@@ -48,12 +48,12 @@ who is in charge. With it, they land as working on the problem together.
 ## Doing it wider, on purpose
 
 Moving to Katana, I saw the same pattern play out sideways, only harder
-to untangle because nobody reports to anyone. Coming from a technical
-background, it is surprisingly easy to slip into trying to out-architect
-the architects and hold onto the final say.
+to untangle because nobody involved reports to anyone else. Coming from a
+technical background, it is surprisingly easy to slip into trying to
+out-architect the architects and hold onto the final say.
 
-This time I didn't wait for the awkward moments to start building the
-partnership. I put 1-on-1s on the calendar across the wider group I
+This time I didn't wait for an awkward moment to start building those
+partnerships. I put 1-on-1s on the calendar across the wider group I
 worked with every day.
 
 > Most managers build trust where the org chart expects it. The friction
@@ -67,15 +67,15 @@ peer, and a couple of good chats afterwards had helped them
 there before one.
 
 In those conversations, I mostly listened and stayed curious, holding
-back the urge to give advice. Often people don't need you to solve a
-problem for them; they need a friendly sounding board to think it
-through. Listening without an agenda on ordinary weeks is what earns you
+back the urge to give advice. Listening without an agenda on ordinary weeks is what earns you
 the room to ask blunt questions when work starts to drift.
 
 ## What it paid back
 
 On one change where I noticed an architect and an engineer might be
-pulling in different directions, I dropped a short note in the thread:
+pulling in different directions, I didn't want to make the call or be
+the one in the middle; I just wanted to know they had settled it between
+them. So I dropped a short note in the thread:
 
 *Just double checking before we spend more time on this.*
 
@@ -87,9 +87,9 @@ solution?*
 corner, I would rather coordinate to make those changes here or
 block/close this one.*
 
-Read cold, that message is blunt. Sent to someone you only speak to when
-something is wrong, it easily reads like a public call-out and kicks off
-a defensive thread that stalls a team for weeks.
+Read cold, that message is blunt. Sent to someone you only speak
+to when something is wrong, it easily reads like a public call-out and
+kicks off a defensive thread that stalls a team for weeks.
 
 Instead, there was no defensiveness and no turf war. Within minutes the
 architect confirmed the approach wasn't a problem, explained a local
@@ -98,14 +98,13 @@ and offered to handle moving the implementation if anything shifted.
 What could have cost an engineer days of superseded work was settled in
 a single exchange.
 
-The same held for bigger changes. Before refinement changed in my teams,
-I asked my peers in our 1-on-1s how they ran theirs and floated the idea
-of a feature facilitator, an engineer who prepares a feature a sprint
-ahead. Only then did I try it in one of my teams, and the other teams
-picked it up from there. It wasn't the only idea that travelled that
-way. None of them started as a finished
-proposal backed by a title on an org chart. They started as half-formed
-questions, early enough for other people to shape them, and spread
+The same held for bigger changes. Before changing how my teams ran
+refinement, I asked my peers in our 1-on-1s how they ran theirs and
+floated the idea of a feature facilitator, an engineer who prepares a
+feature a sprint ahead. Only then did I try it in one of my teams, and
+the other teams picked it up from there. Ideas like that didn't start
+as a finished proposal backed by a title on an org chart. They started
+as half-formed questions, early enough for other people to shape them, and spread
 because the relationships were already there.
 
 ## The quiet work
