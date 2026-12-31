@@ -20,7 +20,7 @@ import shutil
 import sys
 import tomllib
 from collections.abc import Callable
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from typing import NamedTuple
 from xml.sax.saxutils import escape
@@ -199,6 +199,25 @@ def short_dates(dates: str) -> str:
     return years.replace("Present", "now")
 
 
+def is_current(dates: str, today: date | None = None) -> bool:
+    """Whether a role is ongoing: ends ``Present`` or in a month not yet over.
+
+    A known end date (e.g. a notice period) still counts as current until
+    that month ends.
+    """
+    end = dates.rsplit(" - ", 1)[-1].strip()
+    if end == "Present":
+        return True
+    if " - " not in dates:
+        return False
+    try:
+        ended = datetime.strptime(end, "%b %Y").date()
+    except ValueError:
+        return False
+    today = today or date.today()
+    return (ended.year, ended.month) >= (today.year, today.month)
+
+
 def role_lead(body: str) -> str:
     """The bold lead of a role's first bullet (Markdown), as a sentence."""
     lead = re.search(r"^- \*\*(.*?)\*\*", body, re.S | re.M)
@@ -239,7 +258,7 @@ def build_timeline(
                 {
                     "title": re.sub(r"\s*\(.*?\)", "", title),
                     "dates": short_dates(dates),
-                    "current": dates.endswith("Present"),
+                    "current": is_current(dates),
                     "summary": render(summary or role_lead(e.body)),
                 }
             )
