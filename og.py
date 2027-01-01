@@ -8,6 +8,9 @@ wide, so nothing on it is smaller than the folio.
 
 The mark (two corner brackets framing an orange dot) is drawn by ``mark``,
 which also renders the favicons; ``python og.py`` rewrites them in static/.
+
+LinkedIn and Mastodon cache previews: re-scrape a page after changing its
+card (e.g. LinkedIn Post Inspector).
 """
 
 from itertools import combinations
