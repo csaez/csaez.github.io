@@ -189,6 +189,8 @@ home page links to it under the thesis (`home.thesis_note` in
 
 - `url`, `name`, `headline`, `email`, `description` - metadata
   (`headline` and `description` are the resume's)
+- `goatcounter` - GoatCounter site code for cookieless page counts
+  (`templates/_analytics.html`); empty renders no script
 - `contact` - resume header line. `{ text = "...", print_only = true }`
   keeps an item off the screen (e.g. phone number)
 - `[home]` - `title`, `description` (site meta description), `tagline`

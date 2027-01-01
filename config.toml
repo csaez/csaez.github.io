@@ -4,6 +4,8 @@ headline = "Engineering Leader - Delivery, Developer Productivity & AI-Native En
 email = "hi@cesarsaez.com"
 # Resume meta description; the site's is home.description.
 description = "Engineering Leader - Delivery, Developer Productivity & AI-Native Engineering"
+# GoatCounter site code (the MYCODE in MYCODE.goatcounter.com). Empty: no counter.
+goatcounter = "cesarsaez"
 # Shown in the resume header (screen and print), followed by links with in_header.
 # Use { text = "...", print_only = true } to keep an item off the screen.
 contact = [
