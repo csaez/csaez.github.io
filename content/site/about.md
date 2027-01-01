@@ -5,9 +5,8 @@
 I started out as a technical artist, and fairly early on was supervising a
 rigging department on an animated feature. I soon found I enjoyed making the
 tools more than using them, so I moved into software engineering. Over time I
-realised what I'm really after is solving problems, and the hardest, most
-interesting ones are organisations, teams and people. That's where my work is
-now.
+found that the hardest problems had less to do with the tools than with how
+people worked together, and that's what interests me most now.
 
 I'm originally from Chile, spent a few years each in Argentina, Spain and
 Australia, and now live in the UK with my family.

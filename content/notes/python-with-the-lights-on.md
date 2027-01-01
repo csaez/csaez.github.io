@@ -46,16 +46,16 @@ various setups, and none of them worked.
 
 ## Why it was broken
 
-The cause was simple once I looked. Katana's source tree keeps Python
-next to the C++ it belongs to; the install tree gathers it into the
-shape the imports expect. Editors read the first while the imports
-describe the second, so every import pointed somewhere that didn't
-exist. And much of the API is C++ exposed through bindings, which an
-editor can't see into at all.
+In the repository, each Python file sits next to the C++ it belongs to.
+The shipped product has the layout Python expects, but it contains
+compiled `.pyc` files, not the proprietary source. The editor needs both:
+the layout to follow an import and the source to show you where it leads.
+And much of the API is C++ exposed through bindings, which an editor
+can't see into at all.
 
 That layout is common, so I expected language servers to let you map
-one tree onto the other. None did, and the issue I opened on a popular
-open source one went nowhere simple.
+one tree onto the other. None of the language servers I tried supported
+that. I opened an issue on one of them, but there was no simple fix.
 
 ## A prototype, then a demo
 

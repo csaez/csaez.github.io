@@ -96,7 +96,7 @@ Nothing to learn before you can take part.
 The cheaper format turned out to be the better one. A review on a video
 call could be recorded and shared, but that was one more step on top of an already
 expensive meeting, so it happened sometimes and the recordings ended up
-wherever whoever made them left them. When the review is the recording,
+wherever the person who recorded the call left them. When the review is the recording,
 nothing is left to chance: it stays, and anyone can tag someone who
 should see it, or send it on to docs once the feature settles. And the
 review channel holds every review in one place, so scrolling through it

@@ -20,7 +20,7 @@ The group's first engineering leader: taking machine-learning research into prod
 
 ## Senior Software Engineer, Real-Time Research
 
-Most senior engineer on Nuke Stage, for filming against LED walls, while its direction was still open, and prototyped Nuke's 3D system on OpenUSD, Pixar's open 3D scene standard.
+I was the most senior engineer on Nuke Stage, a project for filming against LED walls, while its direction was still open. I also prototyped Nuke's 3D system on OpenUSD, Pixar's open 3D scene standard.
 
 ## Software Engineer, R&D
 

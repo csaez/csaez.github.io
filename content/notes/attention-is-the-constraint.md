@@ -52,8 +52,8 @@ produce.
 So do it the way a trial does: whoever makes the claim brings the
 evidence. Agree what done looks like before the work starts; the author
 shows the test that now passes, a recording of the new behaviour, what
-they checked. The reviewer judges whether the evidence holds up. That
-holds whoever, or whatever, typed the code. I'm still experimenting with
+they checked. The reviewer judges whether the evidence holds up. The same
+rule applies whether a person or a tool wrote the code. I'm still experimenting with
 this: a team has to agree what counts as enough evidence.
 
 ## The same queue, higher up
@@ -70,9 +70,9 @@ a single report sat on their backlog for at least six months. It missed
 their quarterly roadmap twice, and nobody outside the team knew where it
 stood.
 
-So I built it, with AI, in an afternoon: a static site regenerated every
-night that answers one question, what broke last night, with each failure
-listed once and a short chat message pointing to the details. Four other
+So I built the report with AI in an afternoon. It answered one question:
+what broke last night? The site updated every night and listed each failure
+once. A short chat message linked to the details. Four other
 products asked to join. Even so, it took more than a month of lobbying,
 and finally escalation, for engineering experience to spend about an hour
 moving it into their space. It's now how every team deals with the
@@ -81,8 +81,8 @@ nightly pipelines.
 Nobody there was doing anything wrong. They were busy, and the request
 hadn't made their plan. But that's the problem in one line:
 
-> Six months of waiting for an afternoon of building and an hour of
-> deciding.
+> Six months in the backlog. An afternoon to build it. More than a month
+> to get an hour of someone's time to move it.
 
 ## Answering is not building
 

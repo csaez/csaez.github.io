@@ -47,8 +47,8 @@ who is in charge. With it, they land as working on the problem together.
 
 ## Doing it wider, on purpose
 
-Moving to Katana, I saw the same pattern play out sideways, only harder
-to untangle because nobody involved reports to anyone else. Coming from a
+At Katana I saw the same pattern among peers. It was harder to untangle
+because none of us reported to each other. Coming from a
 technical background, it is surprisingly easy to slip into trying to
 out-architect the architects and hold onto the final say.
 

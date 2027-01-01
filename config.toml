@@ -34,7 +34,7 @@ recommendations_url = "https://www.linkedin.com/in/cesarsaez/details/recommendat
 # Note (by slug) linked under the thesis once it is published.
 thesis_note = "attention-is-the-constraint"
 # One-line hook under the thesis note title.
-thesis_teaser = "A request that waited six months for an afternoon of building and an hour of deciding, and what it says about where delivery really stalls."
+thesis_teaser = "The request sat in the backlog for six months. I built the report in an afternoon. Why did it take another month to get an hour of someone's time?"
 
 [resume]
 title = "Cesar Saez - Engineering Leader - Resume"

@@ -34,11 +34,12 @@ ladder:
 
 - **fix**: this should change; action required.
 - **check**: this may be wrong; check it and update if needed.
-- **consider**: change it if you haven't thought about this; action may be
-  required.
+- **consider**: weigh this option if you haven't already, and let me know
+  what you decide. If you keep the current approach, tell me why.
 - **nitpick**: probably not worth changing here, but keep it in mind next
   time.
-- **question**: I need this to review properly; no action.
+- **question**: I need an answer before I can finish the review, but I'm not
+  asking for a code change.
 - **no action**: just a comment, ideally a nice one.
 
 The reviewer picks the tag, because only the reviewer knows how much the
@@ -54,8 +55,8 @@ used it, not that it covered every case.
 
 ## Approving with comments open
 
-The rule that follows is simple: when nothing needing action is left, the
-reviewer approves, and the optional comments are the author's call.
+Once the required fixes are in and the questions answered, the reviewer
+approves. The optional comments are the author's call.
 
 It was also a culture shock. These are rigorous teams on a large,
 long-lived codebase, and the instinct was that a change merges when it's
